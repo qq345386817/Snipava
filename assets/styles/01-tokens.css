@@ -1,0 +1,115 @@
+/* Snipava Web Design System — Tokens (Mist White / Deep Indigo + High Contrast) */
+:root {
+  color-scheme: light dark;
+
+  /* Core semantic palette (Light — Mist White) */
+  --paper: #F7F7FC;
+  --surface: #FFFFFF;
+  --canvas: #ECECF4;
+  --band-tint: #EFEFF9;
+  --ink: #22193A;
+  --muted: #544865;
+  --iris: #5140C7;
+  --on-iris: #FFFFFF;
+  --iris-hover: #3D2CA9;
+  --wash: #E9E5FF;
+  --border: #858196;
+
+  /* Hairlines, glass, glows & shadows */
+  --hairline: rgba(34, 25, 58, 0.09);
+  --hairline-strong: rgba(34, 25, 58, 0.16);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(34, 25, 58, 0.09);
+  --glow-hero: rgba(81, 64, 199, 0.16);
+  --glow-try: rgba(114, 92, 232, 0.18);
+  --glow-cta: rgba(81, 64, 199, 0.15);
+  --shadow-sm: 0 1px 2px rgba(34, 25, 58, 0.05), 0 6px 18px -10px rgba(48, 36, 108, 0.14);
+  --shadow-card: 0 1px 2px rgba(34, 25, 58, 0.04), 0 18px 42px -18px rgba(48, 36, 108, 0.15);
+  --shadow-stage: 0 2px 6px rgba(34, 25, 58, 0.06), 0 28px 64px -24px rgba(42, 30, 105, 0.22);
+  --shadow-pill: 0 2px 8px rgba(34, 25, 58, 0.06), 0 14px 32px -12px rgba(42, 30, 105, 0.18);
+
+  /* Sandbox functional accents */
+  --redact-fill: #121118;
+  --redact-warn: #B54708;
+  --redact-warn-bg: #FEF0C7;
+  --ok-ink: #0B6B46;
+  --ok-bg: #E5F8F0;
+
+  /* Layout & radii */
+  --frame-max: 75rem;
+  --gutter: clamp(1rem, 4.2vw, 2.75rem);
+  --header-h: 4rem;
+  --r-pill: 999px;
+  --r-stage: 1.75rem;
+  --r-card: 1.25rem;
+  --r-btn: 0.875rem;
+  --r-media: 0.875rem;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo",
+    "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14131C;
+    --surface: #211F2D;
+    --canvas: #101017;
+    --band-tint: #191826;
+    --ink: #F3EFFA;
+    --muted: #C8BED8;
+    --iris: #C4BAFF;
+    --on-iris: #1D143D;
+    --iris-hover: #DCD4FF;
+    --wash: #3C345F;
+    --border: #8A829F;
+
+    --hairline: rgba(243, 239, 250, 0.10);
+    --hairline-strong: rgba(243, 239, 250, 0.19);
+    --glass-bg: rgba(28, 26, 40, 0.78);
+    --glass-border: rgba(243, 239, 250, 0.12);
+    --glow-hero: rgba(139, 124, 246, 0.24);
+    --glow-try: rgba(173, 158, 255, 0.20);
+    --glow-cta: rgba(139, 124, 246, 0.22);
+    --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 22px 48px -18px rgba(0, 0, 0, 0.58);
+    --shadow-stage: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 70px -22px rgba(0, 0, 0, 0.68);
+    --shadow-pill: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 14px 36px -10px rgba(0, 0, 0, 0.64);
+
+    --redact-fill: #07070B;
+    --redact-warn: #FDB022;
+    --redact-warn-bg: rgba(253, 176, 34, 0.16);
+    --ok-ink: #6CE9A6;
+    --ok-bg: rgba(108, 233, 166, 0.14);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --paper: #FFFFFF;
+    --surface: #FFFFFF;
+    --band-tint: #F4F2FC;
+    --iris: #3F2CA8;
+    --iris-hover: #2E1D8A;
+    --hairline: rgba(34, 25, 58, 0.24);
+    --hairline-strong: rgba(34, 25, 58, 0.42);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --paper: #0D0C13;
+    --surface: #1A1826;
+    --band-tint: #13111E;
+    --iris: #D6CFFF;
+    --iris-hover: #EAE6FF;
+    --hairline: rgba(243, 239, 250, 0.26);
+    --hairline-strong: rgba(243, 239, 250, 0.44);
+  }
+}

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Build the same three pages at stable URLs for all supported locales."""
+
+from __future__ import annotations
+
 import argparse
 from html import escape
 import json
@@ -8,182 +11,158 @@ import re
 import shutil
 from urllib.parse import urlsplit
 
+from templates import (
+    render_help,
+    render_home,
+    render_not_found,
+    render_page,
+    render_privacy,
+    route,
+)
+
 ROOT = Path(__file__).resolve().parent
-MANIFEST = json.loads((ROOT / "content/locales.json").read_text())
+MANIFEST = json.loads((ROOT / "content/locales.json").read_text(encoding="utf-8"))
 DEFAULT = MANIFEST["default"]
 PAGES = ("home", "help", "privacy")
 PRODUCTION_ORIGIN = "https://snipava.luopeike.com"
-NOT_FOUND = """<!doctype html>
-<html lang="en-US">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="robots" content="noindex">
-<title>Page not found | Snipava</title>
-<link rel="stylesheet" href="/assets/site.css">
-</head>
-<body>
-<main class="frame page">
-  <h1>Page not found</h1>
-  <p class="lead"><a href="/">Return to Snipava</a></p>
-</main>
-</body>
-</html>
-"""
 
 
-def route(locale, page):
-    parts = ([locale] if locale != DEFAULT else []) + ([page] if page != "home" else [])
-    return "/" + "/".join(parts) + ("/" if parts else "")
+def _concat_parts(directory: Path, suffix: str) -> str:
+    files = sorted(p for p in directory.glob(f"*{suffix}") if p.is_file())
+    if not files:
+        raise FileNotFoundError(f"No *{suffix} files found in {directory}")
+    chunks = [f"/* === {p.name} === */\n{p.read_text(encoding='utf-8').rstrip()}\n" for p in files]
+    return "\n".join(chunks)
 
 
-def page_html(language, copy, page, origin, support_email):
-    locale = language["id"]
-    t = lambda key: escape(copy[key])
-    nav_labels = {"home": "nav_home", "help": "nav_help", "privacy": "nav_privacy"}
-    title = {"home": "title", "help": "help_title", "privacy": "privacy_title"}
-    intro = {"home": "intro", "help": "help_intro", "privacy": "privacy_intro"}
-    here = route(locale, page)
-    current = ' aria-current="page"'
-    nav = "".join(
-        f'<a href="{route(locale, key)}"{current if page == key else ""}>{t(label)}</a>'
-        for key, label in nav_labels.items()
-    )
-    others = "".join(
-        f'<li><a href="{route(item["id"], page)}" lang="{item["id"]}" dir="{item["direction"]}"'
-        f' hreflang="{item["id"]}"{current if item["id"] == locale else ""}>'
-        f'{escape(item["name"])}</a></li>'
-        for item in MANIFEST["languages"]
-    )
-    if origin:
-        alternates = "".join(
-            f'<link rel="alternate" hreflang="{item["id"]}" href="{origin}{route(item["id"], page)}">'
-            for item in MANIFEST["languages"]
+def _copy_assets(output: Path) -> None:
+    assets_out = output / "assets"
+    if assets_out.exists():
+        shutil.rmtree(assets_out)
+    assets_out.mkdir(parents=True, exist_ok=True)
+
+    shutil.copytree(ROOT / "assets/media", assets_out / "media")
+    for directory, suffix in (("styles", ".css"), ("scripts", ".js")):
+        (assets_out / f"site{suffix}").write_text(
+            _concat_parts(ROOT / "assets" / directory, suffix), encoding="utf-8"
         )
-        alternates += f'<link rel="alternate" hreflang="x-default" href="{origin}{route(DEFAULT, page)}">'
-        canonical = f'<link rel="canonical" href="{origin}{here}">{alternates}'
-    else:
-        canonical = ""
-    verification = ""
-    if page == "home" and locale == DEFAULT and origin == PRODUCTION_ORIGIN:
-        token = (ROOT / "content/google-verification.txt").read_text().strip()
-        verification = f'<meta name="google-site-verification" content="{escape(token)}">'
-    if page == "home":
-        cards = "".join(
-            f'<article><h3>{t(key)}</h3><p>{t(key + "_copy")}</p></article>'
-            for key in ("text", "edit", "stitch")
-        )
-        content = f'''
-        <div class="hero">
-          <div>
-            <h1>{t(title[page])}</h1>
-            <p class="lead">{t(intro[page])}</p>
-            <div class="actions">
-              <a class="button primary" href="#features">{t("primary")}</a>
-              <a class="button" href="{route(locale, "help")}">{t("secondary")}</a>
-            </div>
-          </div>
-          <figure class="product"><img src="/assets/workspace.jpg" width="940" height="803" alt="{t("preview")}"></figure>
-        </div>
-        <section id="features" aria-labelledby="features-title">
-          <h2 id="features-title">{t("features")}</h2><div class="features">{cards}</div>
-        </section>'''
-    elif page == "help":
-        contact = f'<p class="support"><a href="mailto:{escape(support_email)}">{escape(support_email)}</a></p>' if support_email else ""
-        questions = "".join(
-            f'<details><summary>{t(key + "_q")}</summary><p>{t(key + "_a")}</p></details>'
-            for key in ("mac", "mobile", "redact", "stitch")
-        )
-        content = f'''
-        <h1>{t(title[page])}</h1><p class="lead">{t(intro[page])}</p>
-        <div class="help-layout">
-          <div class="faq">{questions}{contact}</div>
-          <aside class="policy-card">
-            <h2>{t("nav_privacy")}</h2><p>{t("privacy_intro")}</p>
-            <a href="{route(locale, "privacy")}">{t("privacy_title")}</a>
-          </aside>
-        </div>'''
-    else:
-        sections = "".join(
-            f'<section><h2>{t(key)}</h2><p>{t(key + "_copy")}</p></section>'
-            for key in ("processing", "storage", "sharing", "website")
-        )
-        content = f'<h1>{t(title[page])}</h1><p class="lead">{t(intro[page])}</p><article class="policy">{sections}</article>'
-    return f'''<!doctype html>
-<html lang="{locale}" dir="{language["direction"]}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="{t(intro[page])}">
-<title>{t(title[page])} | Snipava</title>
-{canonical}
-{verification}
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">{t("skip")}</a>
-<header class="frame header">
-  <a class="wordmark" href="{route(locale, "home")}">Snipava</a>
-  <nav>{nav}</nav>
-  <details class="language">
-    <summary aria-label="{t("language")}">{escape(language["name"])}</summary>
-    <ul>{others}</ul>
-  </details>
-</header>
-<main class="frame page page-{page}" id="main">{content}</main>
-<footer class="frame footer">
-  <a class="wordmark" href="{route(locale, "home")}">Snipava</a>
-  <div>{nav}</div>
-</footer>
-</body>
-</html>
-'''
 
 
-def main():
+def _validate_https_url(value: str, label: str, parser: argparse.ArgumentParser) -> str:
+    if not value:
+        return ""
+    parsed = urlsplit(value)
+    if parsed.scheme != "https" or not parsed.hostname:
+        parser.error(f"{label} must be an HTTPS URL")
+    return value
+
+
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="", help="Production HTTPS origin for canonical URLs and sitemap")
     parser.add_argument("--support-email", default="", help="Public support address shown on Help pages")
+    parser.add_argument("--app-store-url", default="https://apps.apple.com/app/snipava/id6834860559", help="App Store URL for download buttons (empty disables)")
     args = parser.parse_args()
-    if args.support_email and not re.fullmatch(r"[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", args.support_email):
+
+    if args.support_email and not re.fullmatch(
+        r"[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", args.support_email
+    ):
         parser.error("--support-email must be an email address")
+
     origin = args.origin.removesuffix("/")
     parsed = urlsplit(origin)
-    if origin and (parsed.scheme != "https" or not parsed.hostname or parsed.netloc != parsed.hostname or parsed.path or parsed.query or parsed.fragment):
+    if origin and (
+        parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.netloc != parsed.hostname
+        or parsed.path
+        or parsed.query
+        or parsed.fragment
+    ):
         parser.error("--origin must be an HTTPS origin")
-    translations = json.loads((ROOT / "content/copy.json").read_text())
-    assert set(translations) == {item["id"] for item in MANIFEST["languages"]}, "Locale mismatch"
-    default_keys = translations[DEFAULT].keys()
+
+    app_store_url = _validate_https_url(args.app_store_url.strip(), "--app-store-url", parser)
+
+    translations = json.loads((ROOT / "content/copy.json").read_text(encoding="utf-8"))
+    languages = MANIFEST["languages"]
+    assert set(translations) == {item["id"] for item in languages}, "Locale mismatch"
+    default_keys = set(translations[DEFAULT].keys())
+
+    verification_token = ""
+    verification_file = ROOT / "content/google-verification.txt"
+    if verification_file.is_file():
+        verification_token = verification_file.read_text(encoding="utf-8").strip()
+
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
     public = ROOT / "public"
     if public.is_dir():
         shutil.copytree(public, output, dirs_exist_ok=True)
-    shutil.copytree(ROOT / "assets", output / "assets", dirs_exist_ok=True)
-    urls = []
-    for language in MANIFEST["languages"]:
+    _copy_assets(output)
+
+    urls: list[str] = []
+    for language in languages:
         locale = language["id"]
         copy = translations[locale]
-        assert copy.keys() == default_keys and all(copy.values()), f"Incomplete copy for {locale}"
+        assert set(copy.keys()) == default_keys and all(
+            isinstance(v, str) and v.strip() for v in copy.values()
+        ), f"Incomplete copy for {locale}"
+
         for page in PAGES:
-            path = route(locale, page)
+            if page == "home":
+                body_html = render_home(
+                    locale=locale,
+                    default_locale=DEFAULT,
+                    copy=copy,
+                    app_store_url=app_store_url,
+                )
+            elif page == "help":
+                body_html = render_help(
+                    locale=locale,
+                    default_locale=DEFAULT,
+                    copy=copy,
+                    support_email=args.support_email,
+                )
+            else:
+                body_html = render_privacy(copy=copy)
+
+            page_token = (
+                verification_token
+                if page == "home" and locale == DEFAULT and origin == PRODUCTION_ORIGIN
+                else ""
+            )
+            html = render_page(
+                language=language,
+                languages=languages,
+                default_locale=DEFAULT,
+                copy=copy,
+                page=page,
+                origin=origin,
+                app_store_url=app_store_url,
+                verification_token=page_token,
+                body_html=body_html,
+            )
+
+            path = route(locale, page, DEFAULT)
             folder = output / path.lstrip("/")
             folder.mkdir(parents=True, exist_ok=True)
-            (folder / "index.html").write_text(page_html(language, copy, page, origin, args.support_email), encoding="utf-8")
+            (folder / "index.html").write_text(html, encoding="utf-8")
             urls.append(origin + path)
+
     robot = "User-agent: *\nAllow: /\n"
     sitemap = output / "sitemap.xml"
     if origin:
         robot += f"Sitemap: {origin}/sitemap.xml\n"
         entries = "".join(f"<url><loc>{escape(url)}</loc></url>" for url in urls)
-        sitemap.write_text(f'<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n')
+        sitemap.write_text(
+            f'<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n',
+            encoding="utf-8",
+        )
     else:
         sitemap.unlink(missing_ok=True)
-    (output / "robots.txt").write_text(robot)
-    (output / "404.html").write_text(NOT_FOUND, encoding="utf-8")
+
+    (output / "robots.txt").write_text(robot, encoding="utf-8")
+    (output / "404.html").write_text(render_not_found(), encoding="utf-8")
     print(f"Built {len(urls)} pages in {output}")
 
 

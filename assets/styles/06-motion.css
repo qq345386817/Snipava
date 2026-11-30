@@ -1,0 +1,72 @@
+/* Motion Choreography: Staggered Reveal, Scan Beam, Viewfinder Pulse & Reduced-Motion Fallbacks */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(4px);
+  transition:
+    opacity 620ms var(--ease-out) var(--delay, 0ms),
+    transform 680ms var(--ease-out) var(--delay, 0ms),
+    filter 540ms var(--ease-out) var(--delay, 0ms);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@keyframes ocrSweep {
+  0% {
+    top: 8%;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 90%;
+    opacity: 0;
+  }
+}
+
+.ocr-beam.is-scanning {
+  animation: ocrSweep 280ms var(--ease-soft) forwards;
+}
+
+@keyframes vfPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.sandbox[data-demo-state="autoplay"] .ocr-selection {
+  animation: vfPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
