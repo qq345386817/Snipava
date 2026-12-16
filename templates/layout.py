@@ -202,7 +202,7 @@ def render_page(
       </details>
       <div class="header-cta">{header_cta}</div>
       <details class="mobile-menu">
-        <summary aria-label="Menu">{icon("menu", size=18)}</summary>
+        <summary aria-label="{t("menu_label")}">{icon("menu", size=18)}</summary>
         <div class="mobile-sheet">
           <nav class="mobile-nav" aria-label="Snipava">{nav_links}</nav>
           <div class="mobile-cta">{header_cta}</div>
@@ -261,6 +261,9 @@ def render_not_found() -> str:
     <a class="button primary" href="/">Return to Snipava</a>
     <a class="button secondary" href="/help/">Get help</a>
   </div>
+  <p class="footer-note" style="margin-top:1.5rem">
+    <a href="/zh-Hans/">简体中文</a> · <a href="/zh-Hant/">繁體中文</a> · <a href="/ja/">日本語</a> · <a href="/ko/">한국어</a> · <a href="/es/">Español</a> · <a href="/fr/">Français</a> · <a href="/de/">Deutsch</a> · <a href="/ar/">العربية</a> · <a href="/hi/">हिन्दी</a> · <a href="/ru/">Русский</a>
+  </p>
 </main>
 </body>
 </html>

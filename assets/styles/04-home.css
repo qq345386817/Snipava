@@ -120,6 +120,13 @@
   gap: 0.06em;
 }
 
+.hero-compat {
+  margin-block-start: -0.35rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .hero-facts {
   list-style: none;
   padding: 0;

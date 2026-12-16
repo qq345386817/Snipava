@@ -185,7 +185,11 @@
     "privacy_p4": "Zero website trackers",
     "demo_ocr_empty": "No text in this selection. Drag across the words to try again.",
     "demo_ocr_copy_blocked": "Copy was blocked. Use your device’s Copy command on the selected text.",
-    "demo_stitch_hint": "Swap the two images and adjust how much they overlap."
+    "demo_stitch_hint": "Swap the two images and adjust how much they overlap.",
+    "demo_redact_cover_all": "Cover all",
+    "menu_label": "Menu",
+    "hero_highlights_label": "Highlights",
+    "hero_compat": "macOS 14+ · iOS & iPadOS 17+ · Universal App Store download"
   },
   "zh-Hans": {
     "nav_home": "概览",
@@ -373,7 +377,11 @@
     "privacy_p4": "本网站零追踪脚本",
     "demo_ocr_empty": "选区内没有文字。请拖过文字再试一次。",
     "demo_ocr_copy_blocked": "复制被阻止。请使用系统的复制命令复制已选文字。",
-    "demo_stitch_hint": "交换两张图的顺序，拖动滑块调整重叠范围。"
+    "demo_stitch_hint": "交换两张图的顺序，拖动滑块调整重叠范围。",
+    "demo_redact_cover_all": "全部遮挡",
+    "menu_label": "菜单",
+    "hero_highlights_label": "核心亮点",
+    "hero_compat": "macOS 14+ · iOS 与 iPadOS 17+ · App Store 通用下载"
   },
   "zh-Hant": {
     "nav_home": "概覽",
@@ -561,7 +569,11 @@
     "privacy_p4": "本網站零追蹤指令碼",
     "demo_ocr_empty": "選取範圍內沒有文字。請拖曳選取文字後再試一次。",
     "demo_ocr_copy_blocked": "複製遭到阻擋。請使用系統的複製指令複製已選取的文字。",
-    "demo_stitch_hint": "交換兩張圖片的順序，拖曳滑桿調整重疊範圍。"
+    "demo_stitch_hint": "交換兩張圖片的順序，拖曳滑桿調整重疊範圍。",
+    "demo_redact_cover_all": "全部遮擋",
+    "menu_label": "選單",
+    "hero_highlights_label": "核心亮點",
+    "hero_compat": "macOS 14+ · iOS 與 iPadOS 17+ · App Store 通用下載"
   },
   "es": {
     "nav_home": "Inicio",
@@ -749,7 +761,11 @@
     "privacy_p4": "Cero rastreadores web",
     "demo_ocr_empty": "No hay texto en la selección. Arrastra sobre las palabras para volver a intentarlo.",
     "demo_ocr_copy_blocked": "Se ha bloqueado la copia. Usa el comando Copiar de tu dispositivo con el texto seleccionado.",
-    "demo_stitch_hint": "Intercambia las dos imágenes y ajusta cuánto se superponen."
+    "demo_stitch_hint": "Intercambia las dos imágenes y ajusta cuánto se superponen.",
+    "demo_redact_cover_all": "Cubrir todo",
+    "menu_label": "Menú",
+    "hero_highlights_label": "Destacados",
+    "hero_compat": "macOS 14+ · iOS y iPadOS 17+ · Descarga universal en App Store"
   },
   "ja": {
     "nav_home": "概要",
@@ -937,7 +953,11 @@
     "privacy_p4": "サイト追跡スクリプトゼロ",
     "demo_ocr_empty": "選択範囲に文字がありません。文字の上をドラッグしてください。",
     "demo_ocr_copy_blocked": "コピーがブロックされました。選択中のテキストを端末のコピー操作でコピーしてください。",
-    "demo_stitch_hint": "2枚の画像の順番を入れ替え、重なり具合を調整できます。"
+    "demo_stitch_hint": "2枚の画像の順番を入れ替え、重なり具合を調整できます。",
+    "demo_redact_cover_all": "すべて隠す",
+    "menu_label": "メニュー",
+    "hero_highlights_label": "主な特長",
+    "hero_compat": "macOS 14+ · iOS / iPadOS 17+ · App Store ユニバーサル対応"
   },
   "ko": {
     "nav_home": "개요",
@@ -1125,7 +1145,11 @@
     "privacy_p4": "웹사이트 추적기 없음",
     "demo_ocr_empty": "선택한 영역에 텍스트가 없습니다. 글자 위를 드래그해 보세요.",
     "demo_ocr_copy_blocked": "복사가 차단되었습니다. 기기의 복사 기능으로 선택된 텍스트를 복사하세요.",
-    "demo_stitch_hint": "두 이미지의 순서를 바꾸고 겹치는 정도를 조절해 보세요."
+    "demo_stitch_hint": "두 이미지의 순서를 바꾸고 겹치는 정도를 조절해 보세요.",
+    "demo_redact_cover_all": "모두 가리기",
+    "menu_label": "메뉴",
+    "hero_highlights_label": "주요 특징",
+    "hero_compat": "macOS 14+ · iOS 및 iPadOS 17+ · App Store 유니버설 다운로드"
   },
   "fr": {
     "nav_home": "Présentation",
@@ -1313,7 +1337,11 @@
     "privacy_p4": "Zéro traceur web",
     "demo_ocr_empty": "La sélection ne contient aucun texte. Faites glisser le pointeur sur les mots.",
     "demo_ocr_copy_blocked": "La copie a été bloquée. Utilisez la commande Copier de votre appareil sur le texte sélectionné.",
-    "demo_stitch_hint": "Inversez les deux images et ajustez leur chevauchement."
+    "demo_stitch_hint": "Inversez les deux images et ajustez leur chevauchement.",
+    "demo_redact_cover_all": "Tout masquer",
+    "menu_label": "Menu",
+    "hero_highlights_label": "Points forts",
+    "hero_compat": "macOS 14+ · iOS et iPadOS 17+ · Téléchargement universel sur l’App Store"
   },
   "de": {
     "nav_home": "Übersicht",
@@ -1501,7 +1529,11 @@
     "privacy_p4": "Null Website-Tracker",
     "demo_ocr_empty": "Die Auswahl enthält keinen Text. Ziehe den Rahmen über die Wörter.",
     "demo_ocr_copy_blocked": "Das Kopieren wurde blockiert. Kopiere den markierten Text mit dem Kopierbefehl deines Geräts.",
-    "demo_stitch_hint": "Tausche die Reihenfolge der beiden Bilder und passe ihre Überlappung an."
+    "demo_stitch_hint": "Tausche die Reihenfolge der beiden Bilder und passe ihre Überlappung an.",
+    "demo_redact_cover_all": "Alles abdecken",
+    "menu_label": "Menü",
+    "hero_highlights_label": "Highlights",
+    "hero_compat": "macOS 14+ · iOS & iPadOS 17+ · Universeller App Store-Download"
   },
   "ar": {
     "nav_home": "نظرة عامة",
@@ -1689,7 +1721,11 @@
     "privacy_p4": "صفر متتبعات في الموقع",
     "demo_ocr_empty": "لا يوجد نص في التحديد. اسحب فوق الكلمات وحاول مجددًا.",
     "demo_ocr_copy_blocked": "تم حظر النسخ. استخدم أمر النسخ في جهازك لنسخ النص المحدد.",
-    "demo_stitch_hint": "بدّل ترتيب الصورتين واضبط مقدار التداخل بينهما."
+    "demo_stitch_hint": "بدّل ترتيب الصورتين واضبط مقدار التداخل بينهما.",
+    "demo_redact_cover_all": "تغطية الكل",
+    "menu_label": "القائمة",
+    "hero_highlights_label": "أبرز المزايا",
+    "hero_compat": "macOS 14+ · iOS وiPadOS 17+ · تنزيل موحد من App Store"
   },
   "hi": {
     "nav_home": "परिचय",
@@ -1877,7 +1913,11 @@
     "privacy_p4": "वेबसाइट पर शून्य ट्रैकर",
     "demo_ocr_empty": "चुने गए हिस्से में कोई टेक्स्ट नहीं है। शब्दों पर खींचकर फिर कोशिश करें।",
     "demo_ocr_copy_blocked": "कॉपी करने की अनुमति नहीं मिली। चुने हुए टेक्स्ट को अपने डिवाइस के कॉपी विकल्प से कॉपी करें।",
-    "demo_stitch_hint": "दोनों चित्रों का क्रम बदलें और तय करें कि वे एक-दूसरे पर कितने चढ़ें।"
+    "demo_stitch_hint": "दोनों चित्रों का क्रम बदलें और तय करें कि वे एक-दूसरे पर कितने चढ़ें।",
+    "demo_redact_cover_all": "सभी ढकें",
+    "menu_label": "मेनू",
+    "hero_highlights_label": "मुख्य विशेषताएँ",
+    "hero_compat": "macOS 14+ · iOS और iPadOS 17+ · App Store पर यूनिवर्सल डाउनलोड"
   },
   "ru": {
     "nav_home": "Обзор",
@@ -2065,6 +2105,10 @@
     "privacy_p4": "Ноль трекеров на сайте",
     "demo_ocr_empty": "В выделенной области нет текста. Проведите по словам ещё раз.",
     "demo_ocr_copy_blocked": "Копирование заблокировано. Скопируйте выделенный текст командой своего устройства.",
-    "demo_stitch_hint": "Поменяйте изображения местами и отрегулируйте их перекрытие."
+    "demo_stitch_hint": "Поменяйте изображения местами и отрегулируйте их перекрытие.",
+    "demo_redact_cover_all": "Скрыть всё",
+    "menu_label": "Меню",
+    "hero_highlights_label": "Главное",
+    "hero_compat": "macOS 14+ · iOS и iPadOS 17+ · Универсальная загрузка из App Store"
   }
 }

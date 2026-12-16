@@ -316,6 +316,7 @@
      MODE 2: Live Privacy Check & Solid Opaque Redaction
      ============================================================ */
   const redactScanBtn = sandbox.querySelector('[data-redact-scan]');
+  const redactAllBtn = sandbox.querySelector('[data-redact-all]');
   const redactApplyBtn = sandbox.querySelector('[data-redact-apply]');
   const redactResetBtn = sandbox.querySelector('[data-redact-reset]');
   const redactList = sandbox.querySelector('[data-redact-list]');
@@ -344,8 +345,10 @@
         else candLabelEls[key].textContent = copy.redactUnreviewed || '';
       }
     });
-    const allReviewed = candKeys.every((key) => decisions[key] === 'covered' || decisions[key] === 'ignored');
-    if (redactApplyBtn) redactApplyBtn.disabled = !allReviewed;
+    const hasCovered = candKeys.some((key) => decisions[key] === 'covered');
+    const isScanned = candKeys.some((key) => decisions[key] !== 'idle');
+    if (redactApplyBtn) redactApplyBtn.disabled = !hasCovered;
+    if (redactAllBtn) redactAllBtn.hidden = !isScanned;
   };
 
   if (redactScanBtn) {
@@ -354,6 +357,16 @@
       candKeys.forEach((key) => {
         if (decisions[key] === 'idle') decisions[key] = 'unreviewed';
       });
+      if (redactList) redactList.hidden = false;
+      if (redactStatus) redactStatus.hidden = true;
+      syncRedactUI();
+    });
+  }
+
+  if (redactAllBtn) {
+    redactAllBtn.addEventListener('click', () => {
+      markInteractive();
+      candKeys.forEach((key) => { decisions[key] = 'covered'; });
       if (redactList) redactList.hidden = false;
       if (redactStatus) redactStatus.hidden = true;
       syncRedactUI();

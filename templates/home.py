@@ -140,6 +140,9 @@ def _render_sandbox(copy: dict[str, str]) -> str:
         <button type="button" class="chip-btn primary-chip" data-redact-scan>
           {icon("shield", size=14)}<span>{t("demo_redact_scan")}</span>
         </button>
+        <button type="button" class="chip-btn" data-redact-all hidden>
+          <span>{t("demo_redact_cover_all")}</span>
+        </button>
         <button type="button" class="chip-btn" data-redact-apply disabled>
           {icon("check", size=14)}<span>{t("demo_redact_apply")}</span>
         </button>
@@ -295,7 +298,13 @@ def render_home(
             1,
             False,
             "media-frame media-mac",
-            picture("mac-ocr-light", copy["deep_1_alt"], 1080, 800),
+            picture(
+                "mac-ocr-light",
+                copy["deep_1_alt"],
+                1080,
+                800,
+                dark_base="mac-ocr-dark",
+            ),
             "ocr",
         ),
         (
@@ -391,7 +400,8 @@ def render_home(
       </h1>
       <p class="lead">{t("intro")}</p>
       <div class="actions">{hero_actions}</div>
-      <ul class="hero-facts" aria-label="Highlights">
+      <p class="hero-compat">{t("hero_compat")}</p>
+      <ul class="hero-facts" aria-label="{t("hero_highlights_label")}">
         <li>{icon("check", size=15)}<span>{t("hero_fact_1")}</span></li>
         <li>{icon("check", size=15)}<span>{t("hero_fact_2")}</span></li>
         <li>{icon("check", size=15)}<span>{t("hero_fact_3")}</span></li>
@@ -484,10 +494,10 @@ def render_home(
         </div>
         <div class="platform-visuals platform-visuals-mac">
           <figure class="media-frame plat-mac-main">
-            {picture("mac-start-light", copy["plat_mac_alt_1"], 1080, 800)}
+            {picture("mac-start-light", copy["plat_mac_alt_1"], 1080, 800, dark_base="mac-start-dark")}
           </figure>
           <figure class="media-frame plat-mac-float">
-            {picture("mac-reference-light", copy["plat_mac_alt_2"], 620, 684)}
+            {picture("mac-reference-light", copy["plat_mac_alt_2"], 620, 684, dark_base="mac-reference-dark")}
           </figure>
         </div>
       </div>
