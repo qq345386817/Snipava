@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 from html import escape
 import json
 from pathlib import Path
@@ -153,7 +154,8 @@ def main() -> None:
     sitemap = output / "sitemap.xml"
     if origin:
         robot += f"Sitemap: {origin}/sitemap.xml\n"
-        entries = "".join(f"<url><loc>{escape(url)}</loc></url>" for url in urls)
+        lastmod = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        entries = "".join(f"<url><loc>{escape(url)}</loc><lastmod>{lastmod}</lastmod></url>" for url in urls)
         sitemap.write_text(
             f'<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n',
             encoding="utf-8",

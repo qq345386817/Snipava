@@ -35,7 +35,7 @@ python3 build.py --origin https://snipava.luopeike.com --support-email cameoshel
 
 The Cloudflare redirect for `snipava.pages.dev` preserves the requested path and query. The production sitemap is at `https://snipava.luopeike.com/sitemap.xml`.
 
-Google Search Console uses a verification tag (`content/google-verification.txt`) on the production homepage (`/`). Bing Webmaster Tools uses `public/BingSiteAuth.xml`, which is served at the site root. Keep both proofs in future deployments.
+Google Search Console uses a verification tag (`content/google-verification.txt`) on the production homepage (`/`). Bing Webmaster Tools uses `public/BingSiteAuth.xml`, and IndexNow uses `public/cc8806eb5e90662df492ec5f8d8f8b8f.txt` (both served at the site root). Keep all verification and IndexNow key files in future deployments. After deploying updates to Cloudflare Pages, run `python3 submit_indexnow.py` to notify Bing and IndexNow partner search engines of all 33 canonical URLs.
 
 ## Update translations and assets
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from html import escape
+import json
 from typing import Any
 
 from .icons import icon
@@ -157,6 +158,17 @@ def render_page(
                 f'<meta name="twitter:image" content="{origin}/assets/media/og-cover.jpg">',
             ]
         )
+        head_meta.append(_structured_data(
+            locale=locale,
+            default_locale=default_locale,
+            page=page,
+            origin=origin,
+            here=here,
+            app_store_url=app_store_url,
+            copy=copy,
+            page_title_raw=copy[title_keys[page]],
+            page_desc_raw=copy[intro_keys[page]],
+        ))
 
     if verification_token:
         head_meta.append(
@@ -235,6 +247,84 @@ def render_page(
 </body>
 </html>
 """
+
+
+def _structured_data(
+    *,
+    locale: str,
+    default_locale: str,
+    page: str,
+    origin: str,
+    here: str,
+    app_store_url: str,
+    copy: dict[str, str],
+    page_title_raw: str,
+    page_desc_raw: str,
+) -> str:
+    canonical = f"{origin}{here}"
+    home_canonical = f"{origin}{route(locale, 'home', default_locale)}"
+    website = {
+        "@type": "WebSite",
+        "@id": f"{origin}/#website",
+        "name": "Snipava",
+        "url": f"{origin}/",
+        "inLanguage": locale,
+    }
+    if page == "home":
+        app: dict[str, Any] = {
+            "@type": "SoftwareApplication",
+            "@id": f"{origin}/#software",
+            "name": "Snipava",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "macOS 14.0+, iOS 17.0+, iPadOS 17.0+",
+            "description": page_desc_raw,
+            "url": canonical,
+            "inLanguage": locale,
+            "image": f"{origin}/assets/media/og-cover.jpg",
+        }
+        if app_store_url:
+            app["downloadUrl"] = app_store_url
+            app["sameAs"] = [app_store_url]
+        graph: list[dict[str, Any]] = [website, app]
+    elif page == "help":
+        faq_items = [
+            {
+                "@type": "Question",
+                "name": copy[f"{key}_q"],
+                "acceptedAnswer": {"@type": "Answer", "text": copy[f"{key}_a"]},
+            }
+            for key in ("mac", "mobile", "redact", "stitch")
+        ]
+        graph = [
+            website,
+            {
+                "@type": "FAQPage",
+                "@id": f"{canonical}#faq",
+                "name": f"{page_title_raw} | Snipava",
+                "description": page_desc_raw,
+                "url": canonical,
+                "inLanguage": locale,
+                "isPartOf": {"@id": f"{origin}/#website"},
+                "mainEntity": faq_items,
+            },
+        ]
+    else:
+        graph = [
+            website,
+            {
+                "@type": "WebPage",
+                "@id": f"{canonical}#webpage",
+                "name": f"{page_title_raw} | Snipava",
+                "description": page_desc_raw,
+                "url": canonical,
+                "inLanguage": locale,
+                "isPartOf": {"@id": f"{origin}/#website"},
+                "about": {"@id": f"{origin}/#software"},
+            },
+        ]
+    raw_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    safe_json = raw_json.replace("</", "<\\/")
+    return f'<script type="application/ld+json">{safe_json}</script>'
 
 
 def render_not_found() -> str:
