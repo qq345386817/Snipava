@@ -9,5 +9,8 @@
     "bytes": 64068763,
     "sizeMB": "61.1 MB",
     "sha256": "6e982dfff8b40d6ddf27c5d611e4be7f7a3306e5413811c7eb7eab9d8985b0c1"
+  },
+  "analytics": {
+    "cloudflareBeaconToken": "16036b95c91a46bb98a2125825eeadb4"
   }
 }

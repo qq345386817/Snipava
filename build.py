@@ -97,6 +97,11 @@ def main() -> None:
     release_file = ROOT / "content/release.json"
     release_meta = json.loads(release_file.read_text(encoding="utf-8")) if release_file.is_file() else {}
     android_release = release_meta.get("android") if isinstance(release_meta, dict) else None
+    cf_beacon_token = (
+        str((release_meta.get("analytics") or {}).get("cloudflareBeaconToken") or "").strip()
+        if isinstance(release_meta, dict) and origin == PRODUCTION_ORIGIN
+        else ""
+    )
 
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
@@ -174,6 +179,7 @@ def main() -> None:
                 origin=origin,
                 app_store_url=app_store_url,
                 android_release=android_release,
+                cf_beacon_token=cf_beacon_token,
                 verification_token=page_token,
                 body_html=body_html,
             )

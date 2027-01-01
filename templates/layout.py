@@ -63,6 +63,7 @@ def render_page(
     origin: str,
     app_store_url: str,
     android_release: dict[str, Any] | None = None,
+    cf_beacon_token: str = "",
     verification_token: str,
     body_html: str,
 ) -> str:
@@ -178,6 +179,12 @@ def render_page(
         )
 
     meta_block = "\n".join(head_meta)
+    beacon_html = (
+        f'\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+        f'data-cf-beacon=\'{{"token": "{escape(cf_beacon_token)}"}}\'></script>'
+        if cf_beacon_token
+        else ""
+    )
 
     return f"""<!doctype html>
 <html lang="{locale}" dir="{direction}">
@@ -253,7 +260,7 @@ def render_page(
     <circle class="ring-fill" cx="22" cy="22" r="18"/>
   </svg>
   {icon("arrow_up", size=16, cls="to-top-icon")}
-</button>
+</button>{beacon_html}
 </body>
 </html>
 """
