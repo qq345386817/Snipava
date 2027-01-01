@@ -13,11 +13,23 @@
 
   const prefersReduced = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.SnipavaMotion || null;
+  const setNumFlow = (el, text) => {
+    if (!el) return;
+    if (motion) motion.updateNumberFlow(el, text);
+    else el.textContent = text;
+  };
 
+  const sandboxBody = sandbox.querySelector('.sandbox-body');
+  const sandboxTablist = sandbox.querySelector('.sandbox-tabs');
   const tryDone = document.querySelector('[data-try-done]');
   const trySteps = Array.from(document.querySelectorAll('[data-try-step]'));
   const modeTabs = Array.from(sandbox.querySelectorAll('[data-demo-tab]'));
   const modePanels = Array.from(sandbox.querySelectorAll('[data-demo-panel]'));
+
+  const updateModePill = motion && sandboxTablist
+    ? motion.bindSlidingIndicator(sandboxTablist, '[data-demo-tab]', (t) => t.getAttribute('aria-selected') === 'true')
+    : () => {};
 
   let autoTimer = null;
   let currentMode = 'ocr';
@@ -36,26 +48,33 @@
   };
 
   const switchMode = (mode, fromUser, focusTab) => {
+    const changed = currentMode !== mode;
     currentMode = mode;
     sandbox.dataset.demoMode = mode;
     if (fromUser) markInteractive();
 
-    modeTabs.forEach((tab) => {
-      const selected = tab.dataset.demoTab === mode;
-      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-      tab.tabIndex = selected ? 0 : -1;
-      if (selected && focusTab) tab.focus({ preventScroll: true });
-    });
+    const applySwitch = () => {
+      modeTabs.forEach((tab) => {
+        const selected = tab.dataset.demoTab === mode;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focusTab) tab.focus({ preventScroll: true });
+      });
 
-    modePanels.forEach((panel) => {
-      panel.hidden = panel.dataset.demoPanel !== mode;
-    });
+      modePanels.forEach((panel) => {
+        panel.hidden = panel.dataset.demoPanel !== mode;
+      });
 
-    trySteps.forEach((step) => {
-      const selected = step.dataset.tryStep === mode;
-      step.classList.toggle('is-active', selected);
-      step.setAttribute('aria-pressed', String(selected));
-    });
+      trySteps.forEach((step) => {
+        const selected = step.dataset.tryStep === mode;
+        step.classList.toggle('is-active', selected);
+        step.setAttribute('aria-pressed', String(selected));
+      });
+    };
+
+    if (changed && fromUser && motion) motion.animatePanelHeight(sandboxBody, applySwitch);
+    else applySwitch();
+    updateModePill(!fromUser);
   };
 
   modeTabs.forEach((tab, index) => {
@@ -97,8 +116,12 @@
   const ocrStatus = sandbox.querySelector('[data-ocr-status]');
   const ocrCopyBtn = sandbox.querySelector('[data-ocr-copy]');
   const ocrCopyLabel = sandbox.querySelector('[data-ocr-copy-label]');
+  const formatGroup = sandbox.querySelector('.seg-mini');
   const formatBtns = Array.from(sandbox.querySelectorAll('[data-ocr-format]'));
   const ocrLineEls = Array.from(sandbox.querySelectorAll('[data-ocr-line]'));
+  const updateFormatPill = motion && formatGroup
+    ? motion.bindSlidingIndicator(formatGroup, '[data-ocr-format]', (b) => b.classList.contains('is-active'))
+    : () => {};
 
   let ocrFormat = 'keep';
   let selectedIndices = [1, 2, 3, 4];
@@ -143,7 +166,7 @@
     ocrSel.style.width = `${Math.round(width)}px`;
     ocrSel.style.height = `${Math.round(height)}px`;
     if (ocrDim) {
-      ocrDim.textContent = `${Math.round(width)} × ${Math.round(height)}`;
+      setNumFlow(ocrDim, `${Math.round(width)} × ${Math.round(height)}`);
     }
   };
 
@@ -268,6 +291,7 @@
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      updateFormatPill(false);
       renderOcrText(selectedIndices);
       if (selectedIndices.length) markCompleted();
     });
@@ -302,10 +326,15 @@
         ocrStatus.textContent = copy.ocrCopied || 'Copied';
         ocrStatus.classList.add('is-ok');
       }
+      const prevWidth = ocrCopyBtn.getBoundingClientRect().width;
+      if (prevWidth > 0) ocrCopyBtn.style.minInlineSize = `${Math.ceil(prevWidth)}px`;
+      ocrCopyBtn.dataset.state = 'copied';
       if (ocrCopyLabel) {
         ocrCopyLabel.textContent = copy.ocrCopied || 'Copied';
         window.setTimeout(() => {
           ocrCopyLabel.textContent = copy.ocrCopy || 'Copy';
+          ocrCopyBtn.dataset.state = 'idle';
+          ocrCopyBtn.style.minInlineSize = '';
         }, 1800);
       }
       markCompleted();
@@ -321,6 +350,11 @@
   const redactResetBtn = sandbox.querySelector('[data-redact-reset]');
   const redactList = sandbox.querySelector('[data-redact-list]');
   const redactStatus = sandbox.querySelector('[data-redact-status]');
+  const redactProgressRow = sandbox.querySelector('.redact-progress-row');
+  const redactRing = sandbox.querySelector('[data-redact-ring]');
+  const redactMeter = sandbox.querySelector('[data-redact-meter]');
+  const redactBar = sandbox.querySelector('[data-redact-bar]');
+  const RING_CIRCUMFERENCE = 56.55;
   const candEls = Object.fromEntries(
     Array.from(sandbox.querySelectorAll('[data-cand]')).map((el) => [el.dataset.cand, el])
   );
@@ -334,7 +368,7 @@
   const candKeys = ['face', 'email', 'phone'];
   const decisions = { face: 'idle', email: 'idle', phone: 'idle' };
 
-  const syncRedactUI = () => {
+  const syncRedactUI = (verified = false) => {
     candKeys.forEach((key) => {
       const state = decisions[key];
       if (candEls[key]) candEls[key].dataset.state = state;
@@ -345,6 +379,21 @@
         else candLabelEls[key].textContent = copy.redactUnreviewed || '';
       }
     });
+    const reviewedCount = candKeys.filter((key) => decisions[key] === 'covered' || decisions[key] === 'ignored').length;
+    const totalCount = candKeys.length;
+    const pct = totalCount ? Math.round((reviewedCount / totalCount) * 100) : 0;
+    if (redactRing) {
+      redactRing.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - pct / 100)).toFixed(2);
+    }
+    if (redactBar) {
+      redactBar.style.inlineSize = `${verified ? 100 : pct}%`;
+    }
+    if (redactMeter) {
+      setNumFlow(redactMeter, `${reviewedCount}/${totalCount} · ${verified ? 100 : pct}%`);
+    }
+    if (redactProgressRow) {
+      redactProgressRow.classList.toggle('is-verified', Boolean(verified));
+    }
     const hasCovered = candKeys.some((key) => decisions[key] === 'covered');
     const isScanned = candKeys.some((key) => decisions[key] !== 'idle');
     if (redactApplyBtn) redactApplyBtn.disabled = !hasCovered;
@@ -354,12 +403,16 @@
   if (redactScanBtn) {
     redactScanBtn.addEventListener('click', () => {
       markInteractive();
-      candKeys.forEach((key) => {
-        if (decisions[key] === 'idle') decisions[key] = 'unreviewed';
-      });
-      if (redactList) redactList.hidden = false;
-      if (redactStatus) redactStatus.hidden = true;
-      syncRedactUI();
+      const apply = () => {
+        candKeys.forEach((key) => {
+          if (decisions[key] === 'idle') decisions[key] = 'unreviewed';
+        });
+        if (redactList) redactList.hidden = false;
+        if (redactStatus) redactStatus.hidden = true;
+        syncRedactUI(false);
+      };
+      if (motion) motion.animatePanelHeight(sandboxBody, apply);
+      else apply();
     });
   }
 
@@ -369,7 +422,7 @@
       candKeys.forEach((key) => { decisions[key] = 'covered'; });
       if (redactList) redactList.hidden = false;
       if (redactStatus) redactStatus.hidden = true;
-      syncRedactUI();
+      syncRedactUI(false);
     });
   }
 
@@ -381,22 +434,27 @@
       if (!target || !(target in decisions)) return;
       decisions[target] = action === 'cover' ? 'covered' : 'ignored';
       if (redactStatus) redactStatus.hidden = true;
-      syncRedactUI();
+      syncRedactUI(false);
     });
   });
 
   if (redactApplyBtn) {
     redactApplyBtn.addEventListener('click', () => {
       markInteractive();
-      candKeys.forEach((key) => {
-        if (decisions[key] === 'ignored' && candEls[key]) {
-          candEls[key].dataset.state = 'idle';
+      const apply = () => {
+        candKeys.forEach((key) => {
+          if (decisions[key] === 'ignored' && candEls[key]) {
+            candEls[key].dataset.state = 'idle';
+          }
+        });
+        if (redactStatus) {
+          redactStatus.textContent = copy.redactApplied || '';
+          redactStatus.hidden = false;
         }
-      });
-      if (redactStatus) {
-        redactStatus.textContent = copy.redactApplied || '';
-        redactStatus.hidden = false;
-      }
+        syncRedactUI(true);
+      };
+      if (motion) motion.animatePanelHeight(sandboxBody, apply);
+      else apply();
       markCompleted();
     });
   }
@@ -404,10 +462,14 @@
   if (redactResetBtn) {
     redactResetBtn.addEventListener('click', () => {
       markInteractive();
-      candKeys.forEach((key) => { decisions[key] = 'idle'; });
-      if (redactList) redactList.hidden = true;
-      if (redactStatus) redactStatus.hidden = true;
-      syncRedactUI();
+      const apply = () => {
+        candKeys.forEach((key) => { decisions[key] = 'idle'; });
+        if (redactList) redactList.hidden = true;
+        if (redactStatus) redactStatus.hidden = true;
+        syncRedactUI(false);
+      };
+      if (motion) motion.animatePanelHeight(sandboxBody, apply);
+      else apply();
     });
   }
 
@@ -425,10 +487,10 @@
     if (!stitchRange || !stitchCanvas) return;
     const pct = Number(stitchRange.value || 0);
     stitchCanvas.style.setProperty('--seam', String(pct));
-    if (stitchPct) stitchPct.textContent = `${pct}%`;
+    if (stitchPct) setNumFlow(stitchPct, `${pct}%`);
     const combinedPx = Math.round(1800 - pct * 9);
     if (stitchReadout) {
-      stitchReadout.textContent = `${copy.stitchHeightLabel || 'Height'}: ${combinedPx} px`;
+      setNumFlow(stitchReadout, `${copy.stitchHeightLabel || 'Height'}: ${combinedPx} px`);
     }
     if (fromUser) {
       markInteractive();
@@ -441,17 +503,142 @@
     updateStitch(false);
   }
 
+  let stitchAnimating = false;
+  const swapSlicesFlip = () => {
+    if (!stitchStack || stitchAnimating) return;
+    const slices = Array.from(stitchStack.querySelectorAll('.stitch-slice'));
+    const seam = stitchStack.querySelector('.stitch-seam-line');
+    if (slices.length !== 2 || !seam) return;
+
+    const commit = () => {
+      stitchStack.appendChild(slices[1]);
+      stitchStack.appendChild(seam);
+      stitchStack.appendChild(slices[0]);
+    };
+
+    if (prefersReduced()) {
+      commit();
+      markCompleted();
+      return;
+    }
+
+    stitchAnimating = true;
+    const firstTop = slices[0].getBoundingClientRect().top;
+    const secondTop = slices[1].getBoundingClientRect().top;
+    const dist = secondTop - firstTop;
+    slices[0].style.transform = `translate3d(0, ${dist}px, 0)`;
+    slices[1].style.transform = `translate3d(0, ${-dist}px, 0)`;
+    window.setTimeout(() => {
+      slices[0].style.transition = 'none';
+      slices[1].style.transition = 'none';
+      slices[0].style.transform = '';
+      slices[1].style.transform = '';
+      commit();
+      void stitchStack.offsetHeight;
+      slices[0].style.transition = '';
+      slices[1].style.transition = '';
+      stitchAnimating = false;
+      markCompleted();
+    }, 240);
+  };
+
   if (stitchSwapBtn && stitchStack) {
     stitchSwapBtn.addEventListener('click', () => {
       markInteractive();
+      swapSlicesFlip();
+    });
+  }
+
+  /* dnd-kit-style pointer drag-reorder with live sibling pre-displacement */
+  if (stitchStack) {
+    let dragState = null;
+
+    const onPointerMove = (event) => {
+      if (!dragState || event.pointerId !== dragState.pointerId) return;
+      const dy = event.clientY - dragState.startY;
+      dragState.dragged.style.transform = `translate3d(0, ${dy}px, 0) scale(1.025)`;
+
+      const threshold = Math.max(24, dragState.dist * 0.42);
+      const shouldSwap = dragState.index === 0 ? dy > threshold : dy < -threshold;
+      if (shouldSwap !== dragState.willSwap) {
+        dragState.willSwap = shouldSwap;
+        const shift = dragState.index === 0 ? -dragState.dist : dragState.dist;
+        dragState.sibling.style.transform = shouldSwap ? `translate3d(0, ${shift}px, 0)` : '';
+      }
+    };
+
+    const finishDrag = (event) => {
+      if (!dragState || (event && event.pointerId !== dragState.pointerId)) return;
+      const { dragged, sibling, index, dist, willSwap, seam } = dragState;
+      dragState = null;
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', finishDrag);
+      window.removeEventListener('pointercancel', finishDrag);
+
+      dragged.classList.remove('is-dragging');
+      dragged.style.transition = 'transform 200ms var(--ease-decelerate)';
+      const settleY = willSwap ? (index === 0 ? dist : -dist) : 0;
+      dragged.style.transform = settleY ? `translate3d(0, ${settleY}px, 0)` : '';
+
+      window.setTimeout(() => {
+        dragged.style.transition = 'none';
+        sibling.style.transition = 'none';
+        dragged.style.transform = '';
+        sibling.style.transform = '';
+        if (willSwap && seam) {
+          const newFirst = index === 0 ? sibling : dragged;
+          const newSecond = index === 0 ? dragged : sibling;
+          stitchStack.appendChild(newFirst);
+          stitchStack.appendChild(seam);
+          stitchStack.appendChild(newSecond);
+          markCompleted();
+        }
+        void stitchStack.offsetHeight;
+        dragged.style.transition = '';
+        sibling.style.transition = '';
+      }, willSwap ? 210 : 180);
+    };
+
+    stitchStack.addEventListener('pointerdown', (event) => {
+      if (event.button && event.button !== 0) return;
+      const card = event.target.closest('.stitch-slice');
+      if (!card || stitchAnimating) return;
       const slices = Array.from(stitchStack.querySelectorAll('.stitch-slice'));
       const seam = stitchStack.querySelector('.stitch-seam-line');
-      if (slices.length === 2 && seam) {
-        stitchStack.appendChild(slices[1]);
-        stitchStack.appendChild(seam);
-        stitchStack.appendChild(slices[0]);
+      if (slices.length !== 2) return;
+      const index = slices.indexOf(card);
+      if (index === -1) return;
+
+      markInteractive();
+      const sibling = slices[1 - index];
+      const dist = Math.abs(slices[1].getBoundingClientRect().top - slices[0].getBoundingClientRect().top);
+      dragState = {
+        pointerId: event.pointerId,
+        startY: event.clientY,
+        dragged: card,
+        sibling,
+        seam,
+        index,
+        dist,
+        willSwap: false,
+      };
+      card.classList.add('is-dragging');
+      if (card.setPointerCapture) {
+        try { card.setPointerCapture(event.pointerId); } catch {}
       }
-      markCompleted();
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', finishDrag);
+      window.addEventListener('pointercancel', finishDrag);
+    });
+
+    stitchStack.addEventListener('keydown', (event) => {
+      const card = event.target.closest('.stitch-slice');
+      if (!card) return;
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault();
+        markInteractive();
+        swapSlicesFlip();
+      }
     });
   }
 

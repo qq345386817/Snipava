@@ -100,12 +100,79 @@
     });
   }
 
-  /* 3. Help page jump pills automatically open target FAQ <details> */
+  /* 3. Help page FAQ smooth height accordion + jump pills */
+  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+  const faqAnimState = new WeakMap();
+
+  const toggleFaqAnimated = (details, forceOpen) => {
+    const currentlyOpen = details.open;
+    const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !currentlyOpen;
+    if (nextOpen === currentlyOpen) return;
+
+    const prevCleanup = faqAnimState.get(details);
+    if (prevCleanup) prevCleanup();
+
+    if (prefersReduced()) {
+      details.open = nextOpen;
+      return;
+    }
+
+    const summary = details.querySelector('summary');
+    if (!summary) {
+      details.open = nextOpen;
+      return;
+    }
+
+    const startH = details.getBoundingClientRect().height;
+    let endH;
+    if (nextOpen) {
+      details.open = true;
+      endH = details.getBoundingClientRect().height;
+    } else {
+      endH = summary.getBoundingClientRect().height +
+        parseFloat(getComputedStyle(details).borderTopWidth || '0') +
+        parseFloat(getComputedStyle(details).borderBottomWidth || '0');
+    }
+
+    details.style.height = `${startH}px`;
+    details.style.overflow = 'hidden';
+    void details.offsetHeight;
+    details.style.transition = 'height 300ms var(--ease-decelerate)';
+    details.style.height = `${endH}px`;
+
+    let timer = 0;
+    const finish = () => {
+      if (timer) window.clearTimeout(timer);
+      details.removeEventListener('transitionend', onEnd);
+      if (!nextOpen) details.open = false;
+      details.style.height = '';
+      details.style.overflow = '';
+      details.style.transition = '';
+      faqAnimState.delete(details);
+    };
+    const onEnd = (ev) => {
+      if (ev.target === details && ev.propertyName === 'height') finish();
+    };
+    details.addEventListener('transitionend', onEnd);
+    timer = window.setTimeout(finish, 360);
+    faqAnimState.set(details, finish);
+  };
+
+  faqItems.forEach((details) => {
+    const summary = details.querySelector('summary');
+    if (!summary) return;
+    summary.addEventListener('click', (event) => {
+      if (prefersReduced()) return;
+      event.preventDefault();
+      toggleFaqAnimated(details);
+    });
+  });
+
   document.querySelectorAll('[data-faq-jump]').forEach((link) => {
     link.addEventListener('click', () => {
       const target = document.getElementById(link.dataset.faqJump);
       if (target && target.tagName === 'DETAILS') {
-        target.open = true;
+        toggleFaqAnimated(target, true);
       }
     });
   });

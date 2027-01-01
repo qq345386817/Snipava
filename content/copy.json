@@ -189,7 +189,18 @@
     "demo_redact_cover_all": "Cover all",
     "menu_label": "Menu",
     "hero_highlights_label": "Highlights",
-    "hero_compat": "macOS 14+ · iOS & iPadOS 17+ · Universal App Store download"
+    "hero_compat": "macOS 14+ · iOS & iPadOS 17+ · Android 8.0+ · On-device · No account",
+    "cta_android": "Download Android APK",
+    "plat_tab_android": "Android",
+    "plat_and_title": "Native Android, 100% offline",
+    "plat_and_p1": "Built with Jetpack Compose and bundled 5-script ML Kit OCR — works with zero internet permission.",
+    "plat_and_p2": "Share any screenshot or photo to Snipava or Quick OCR directly from the Android Share Sheet.",
+    "plat_and_p3": "Full editor parity: solid-fill Smart Redact, long-image stitching, safe flattened PDFs, and video/GIF tools.",
+    "plat_and_p4": "11 languages with in-app language switcher and full right-to-left Arabic support.",
+    "plat_and_alt_1": "Snipava Start screen on Android showing Extract Text, Edit Image, Create a Long Image, and privacy tools",
+    "help_jump_android": "Android APK",
+    "android_q": "How do I install and use Snipava on Android?",
+    "android_a": "Download the signed Snipava APK from the homepage (Android 8.0+, ARM64) and open it to install. Snipava requests zero internet permission and no dangerous permissions: OCR, Smart Redact, long-image stitching, and safe PDF flattening all run offline on your device. You can open photos inside the app or share any screenshot from another app directly to Snipava or Snipava Quick OCR."
   },
   "zh-Hans": {
     "nav_home": "概览",
@@ -381,7 +392,18 @@
     "demo_redact_cover_all": "全部遮挡",
     "menu_label": "菜单",
     "hero_highlights_label": "核心亮点",
-    "hero_compat": "macOS 14+ · iOS 与 iPadOS 17+ · App Store 通用下载"
+    "hero_compat": "macOS 14+ · iOS 与 iPadOS 17+ · Android 8.0+ · 设备端处理 · 无需账号",
+    "cta_android": "下载 Android 安装包 (APK)",
+    "plat_tab_android": "Android",
+    "plat_and_title": "原生 Android，完全离线运行",
+    "plat_and_p1": "基于 Jetpack Compose 与内置五语种离线 ML Kit 文字识别，零联网权限也能随时提字。",
+    "plat_and_p2": "在任意应用通过系统分享菜单将截图或照片直接发给 Snipava 或“快速提字”。",
+    "plat_and_p3": "完整对齐 iOS 能力：不可逆实色智能打码、长图拼接、多页 PDF 扁平化安全导出及视频/GIF 工具。",
+    "plat_and_p4": "支持 11 种语言与应用内一键切换，完整适配阿拉伯语 RTL 镜像布局。",
+    "plat_and_alt_1": "Android 版 Snipava 开始页面，展示提取文字、编辑图片、拼接长图与隐私工具",
+    "help_jump_android": "Android 安装包",
+    "android_q": "如何在 Android 设备上安装并使用 Snipava？",
+    "android_a": "在官网首页下载已签名的 Snipava APK（支持 Android 8.0 及以上、ARM64 设备），打开即可安装。Snipava 不申请任何网络权限与危险权限，文字提取、智能实色打码、长图拼接与多页 PDF 安全导出全部在设备离线完成；你既可以在应用内选图，也可以通过系统分享菜单将截图直接发送给 Snipava 或“快速提字”。"
   },
   "zh-Hant": {
     "nav_home": "概覽",
@@ -573,7 +595,18 @@
     "demo_redact_cover_all": "全部遮擋",
     "menu_label": "選單",
     "hero_highlights_label": "核心亮點",
-    "hero_compat": "macOS 14+ · iOS 與 iPadOS 17+ · App Store 通用下載"
+    "hero_compat": "macOS 14+ · iOS 與 iPadOS 17+ · Android 8.0+ · 裝置端處理 · 無須帳號",
+    "cta_android": "下載 Android 安裝檔 (APK)",
+    "plat_tab_android": "Android",
+    "plat_and_title": "原生 Android，完全離線執行",
+    "plat_and_p1": "採用 Jetpack Compose 與內建五語系離線 ML Kit 文字辨識，零網路權限也能隨時提字。",
+    "plat_and_p2": "在任何 App 透過系統分享選單將截圖或照片直接傳給 Snipava 或「快速提字」。",
+    "plat_and_p3": "完整對齊 iOS 功能：不可逆實色智慧打碼、長圖拼接、多頁 PDF 平面化安全匯出與影片/GIF 工具。",
+    "plat_and_p4": "支援 11 種語言與 App 內切換，完整支援阿拉伯文 RTL 鏡像排版。",
+    "plat_and_alt_1": "Android 版 Snipava 開始畫面，顯示擷取文字、編輯圖片、拼接長圖與隱私工具",
+    "help_jump_android": "Android 安裝檔",
+    "android_q": "如何在 Android 裝置上安裝並使用 Snipava？",
+    "android_a": "從官網首頁下載已簽署的 Snipava APK（Android 8.0 以上、ARM64 裝置）並開啟安裝。Snipava 不要求網路權限與任何危險權限，OCR 提字、智慧實色打碼、長圖拼接與安全 PDF 匯出全數於本機離線完成；可直接在 App 內開啟圖片，或透過系統分享選單送至 Snipava 與快速提字。"
   },
   "es": {
     "nav_home": "Inicio",
@@ -765,7 +798,18 @@
     "demo_redact_cover_all": "Cubrir todo",
     "menu_label": "Menú",
     "hero_highlights_label": "Destacados",
-    "hero_compat": "macOS 14+ · iOS y iPadOS 17+ · Descarga universal en App Store"
+    "hero_compat": "macOS 14+ · iOS y iPadOS 17+ · Android 8.0+ · En el dispositivo · Sin cuenta",
+    "cta_android": "Descargar APK de Android",
+    "plat_tab_android": "Android",
+    "plat_and_title": "Android nativo, 100 % sin conexión",
+    "plat_and_p1": "Creado con Jetpack Compose y OCR ML Kit integrado para 5 escrituras, sin permiso de internet.",
+    "plat_and_p2": "Comparte cualquier captura desde el menú Compartir de Android a Snipava o OCR rápido.",
+    "plat_and_p3": "Mismas herramientas: censura inteligente opaca, unión de capturas largas, PDF aplanado seguro y vídeo/GIF.",
+    "plat_and_p4": "11 idiomas con selector integrado en la app y soporte completo de derecha a izquierda (RTL).",
+    "plat_and_alt_1": "Pantalla de inicio de Snipava en Android con Extraer texto, Editar imagen, Crear imagen larga y herramientas de privacidad",
+    "help_jump_android": "APK de Android",
+    "android_q": "¿Cómo instalo y uso Snipava en Android?",
+    "android_a": "Descarga el archivo APK firmado desde la página principal (Android 8.0+, ARM64) y ábrelo para instalarlo. Snipava no solicita permiso de internet ni permisos invasivos: el OCR, la censura inteligente opaca, la unión de imágenes largas y el aplanado seguro de PDF se ejecutan sin conexión en tu dispositivo."
   },
   "ja": {
     "nav_home": "概要",
@@ -957,7 +1001,18 @@
     "demo_redact_cover_all": "すべて隠す",
     "menu_label": "メニュー",
     "hero_highlights_label": "主な特長",
-    "hero_compat": "macOS 14+ · iOS / iPadOS 17+ · App Store ユニバーサル対応"
+    "hero_compat": "macOS 14+ · iOS・iPadOS 17+ · Android 8.0+ · オンデバイス処理 · アカウント不要",
+    "cta_android": "Android APK をダウンロード",
+    "plat_tab_android": "Android",
+    "plat_and_title": "ネイティブ Android、完全オフライン",
+    "plat_and_p1": "Jetpack Compose と内蔵 5 文字系 ML Kit OCR を採用し、ネットワーク権限なしで動作します。",
+    "plat_and_p2": "Android の共有シートから、任意のスクショを Snipava や「クイック OCR」へ直接送信できます。",
+    "plat_and_p3": "スマート黒塗り、縦長スクショ結合、フラット化 PDF 書き出し、動画・GIF ツールを完備。",
+    "plat_and_p4": "11 言語のアプリ内切り替えとアラビア語 RTL レイアウトに対応しています。",
+    "plat_and_alt_1": "Android 版 Snipava のスタート画面（テキスト抽出、画像編集、縦長画像作成、プライバシー保護ツール）",
+    "help_jump_android": "Android APK",
+    "android_q": "Android に Snipava をインストールして使うには？",
+    "android_a": "トップページから署名済み APK（Android 8.0 以降・ARM64）をダウンロードして開くだけでインストールできます。インターネット権限や危険な権限は一切不要で、OCR・スマート黒塗り・長画像結合・安全 PDF 書き出しはすべて端末内で完結します。アプリ内からの選択のほか、Android の共有メニューから Snipava やクイック OCR に直接渡せます。"
   },
   "ko": {
     "nav_home": "개요",
@@ -1149,7 +1204,18 @@
     "demo_redact_cover_all": "모두 가리기",
     "menu_label": "메뉴",
     "hero_highlights_label": "주요 특징",
-    "hero_compat": "macOS 14+ · iOS 및 iPadOS 17+ · App Store 유니버설 다운로드"
+    "hero_compat": "macOS 14+ · iOS 및 iPadOS 17+ · Android 8.0+ · 온디바이스 처리 · 계정 불필요",
+    "cta_android": "Android APK 다운로드",
+    "plat_tab_android": "Android",
+    "plat_and_title": "네이티브 Android, 100% 오프라인",
+    "plat_and_p1": "Jetpack Compose와 내장 5개 문자권 ML Kit OCR로 인터넷 권한 없이도 기기에서 바로 동작합니다.",
+    "plat_and_p2": "Android 공유 시트에서 스크린샷이나 사진을 Snipava 또는 빠른 OCR로 바로 보낼 수 있습니다.",
+    "plat_and_p3": "단색 스마트 가리기, 긴 이미지 이어붙이기, 안전한 평탄화 PDF, 동영상/GIF 도구까지 모두 지원합니다.",
+    "plat_and_p4": "11개 언어 앱 내 전환과 아랍어 RTL 레이아웃을 완벽하게 지원합니다.",
+    "plat_and_alt_1": "텍스트 추출, 이미지 편집, 긴 이미지 만들기 및 개인정보 보호 도구가 표시된 Android용 Snipava 시작 화면",
+    "help_jump_android": "Android APK",
+    "android_q": "Android에서 Snipava를 어떻게 설치하고 사용하나요?",
+    "android_a": "홈페이지에서 서명된 Snipava APK(Android 8.0 이상, ARM64)를 내려받아 열어 설치하세요. 인터넷 권한이나 위험 권한을 요구하지 않으며 OCR, 스마트 가리기, 긴 이미지 이어붙이기, 안전한 PDF 내보내기가 모두 기기 내에서 오프라인으로 처리됩니다. 앱에서 사진을 열거나 다른 앱의 공유 메뉴에서 Snipava 또는 빠른 OCR로 바로 보낼 수 있습니다."
   },
   "fr": {
     "nav_home": "Présentation",
@@ -1341,7 +1407,18 @@
     "demo_redact_cover_all": "Tout masquer",
     "menu_label": "Menu",
     "hero_highlights_label": "Points forts",
-    "hero_compat": "macOS 14+ · iOS et iPadOS 17+ · Téléchargement universel sur l’App Store"
+    "hero_compat": "macOS 14+ · iOS et iPadOS 17+ · Android 8.0+ · Sur l’appareil · Sans compte",
+    "cta_android": "Télécharger l’APK Android",
+    "plat_tab_android": "Android",
+    "plat_and_title": "Android natif, 100 % hors ligne",
+    "plat_and_p1": "Conçu avec Jetpack Compose et OCR ML Kit embarqué (5 écritures), sans aucune autorisation internet.",
+    "plat_and_p2": "Partagez n’importe quelle capture depuis la feuille de partage Android vers Snipava ou OCR rapide.",
+    "plat_and_p3": "Même boîte à outils : masquage intelligent opaque, assemblage d’images longues, PDF aplati sûr et vidéo/GIF.",
+    "plat_and_p4": "11 langues avec sélecteur intégré et prise en charge complète de l’arabe de droite à gauche (RTL).",
+    "plat_and_alt_1": "Écran d’accueil de Snipava sur Android affichant Extraire le texte, Modifier l’image, Créer une image longue et les outils de confidentialité",
+    "help_jump_android": "APK Android",
+    "android_q": "Comment installer et utiliser Snipava sur Android ?",
+    "android_a": "Téléchargez l’APK signé depuis la page d’accueil (Android 8.0+, ARM64) puis ouvrez-le pour l’installer. Snipava ne demande aucun accès réseau ni autorisation sensible : l’OCR, le masquage opaque, l’assemblage d’images longues et l’export PDF aplati s’exécutent entièrement hors ligne sur votre appareil."
   },
   "de": {
     "nav_home": "Übersicht",
@@ -1533,7 +1610,18 @@
     "demo_redact_cover_all": "Alles abdecken",
     "menu_label": "Menü",
     "hero_highlights_label": "Highlights",
-    "hero_compat": "macOS 14+ · iOS & iPadOS 17+ · Universeller App Store-Download"
+    "hero_compat": "macOS 14+ · iOS & iPadOS 17+ · Android 8.0+ · Auf dem Gerät · Kein Konto",
+    "cta_android": "Android-APK laden",
+    "plat_tab_android": "Android",
+    "plat_and_title": "Natives Android, 100 % offline",
+    "plat_and_p1": "Mit Jetpack Compose und integrierter 5-Schriften-ML-Kit-OCR — komplett ohne Internetberechtigung.",
+    "plat_and_p2": "Teile Screenshots über das Android-Teilen-Menü direkt an Snipava oder Schnell-OCR.",
+    "plat_and_p3": "Voller Funktionsumfang: deckendes Smart-Schwärzen, Langbild-Stitching, sichere PDF-Ausgabe und Video/GIF.",
+    "plat_and_p4": "11 Sprachen mit Sprachauswahl in der App sowie vollständiger RTL-Unterstützung für Arabisch.",
+    "plat_and_alt_1": "Snipava-Startbildschirm auf Android mit Text extrahieren, Bild bearbeiten, Langes Bild erstellen und Datenschutz-Werkzeugen",
+    "help_jump_android": "Android-APK",
+    "android_q": "Wie installiere und nutze ich Snipava auf Android?",
+    "android_a": "Lade die signierte Snipava-APK auf der Startseite herunter (Android 8.0+, ARM64) und öffne sie zur Installation. Snipava benötigt weder Internetzugriff noch heikle Berechtigungen: OCR, deckendes Schwärzen, Langbild-Stitching und sichere PDF-Flattening-Exporte laufen vollständig offline auf deinem Gerät."
   },
   "ar": {
     "nav_home": "نظرة عامة",
@@ -1725,7 +1813,18 @@
     "demo_redact_cover_all": "تغطية الكل",
     "menu_label": "القائمة",
     "hero_highlights_label": "أبرز المزايا",
-    "hero_compat": "macOS 14+ · iOS وiPadOS 17+ · تنزيل موحد من App Store"
+    "hero_compat": "macOS 14+ · iOS و iPadOS 17+ · Android 8.0+ · على الجهاز · بلا حساب",
+    "cta_android": "تنزيل ملف APK لأندرويد",
+    "plat_tab_android": "Android",
+    "plat_and_title": "تطبيق أندرويد أصلي، يعمل دون إنترنت بالكامل",
+    "plat_and_p1": "مبني بـ Jetpack Compose مع محرك ML Kit مدمج لخمس أنظمة كتابة — دون أي إذن للاتصال بالإنترنت.",
+    "plat_and_p2": "شارك أي لقطة شاشة من قائمة المشاركة في أندرويد مباشرة إلى Snipava أو استخراج النص السريع.",
+    "plat_and_p3": "نفس الأدوات الكاملة: الحجب الذكي المصمت، دمج الصور الطويلة، تسطيح PDF الآمن، وأدوات الفيديو وGIF.",
+    "plat_and_p4": "11 لغة مع مبدّل لغة داخل التطبيق ودعم كامل للغة العربية من اليمين إلى اليسار (RTL).",
+    "plat_and_alt_1": "شاشة البداية في Snipava على أندرويد تعرض استخراج النص وتحرير الصورة وإنشاء صورة طويلة وأدوات الخصوصية",
+    "help_jump_android": "ملف APK لأندرويد",
+    "android_q": "كيف أثبّت Snipava وأستخدمه على أندرويد؟",
+    "android_a": "نزّل ملف APK الموقّع من الصفحة الرئيسية (Android 8.0 فأحدث، ARM64) ثم افتحه للتثبيت. لا يطلب Snipava إذن الإنترنت ولا أي أذونات حساسة: استخراج النص والحجب الذكي المصمت ودمج الصور الطويلة وتصدير PDF الآمن تعمل جميعها دون اتصال على جهازك."
   },
   "hi": {
     "nav_home": "परिचय",
@@ -1917,7 +2016,18 @@
     "demo_redact_cover_all": "सभी ढकें",
     "menu_label": "मेनू",
     "hero_highlights_label": "मुख्य विशेषताएँ",
-    "hero_compat": "macOS 14+ · iOS और iPadOS 17+ · App Store पर यूनिवर्सल डाउनलोड"
+    "hero_compat": "macOS 14+ · iOS और iPadOS 17+ · Android 8.0+ · डिवाइस पर · कोई खाता नहीं",
+    "cta_android": "Android APK डाउनलोड करें",
+    "plat_tab_android": "Android",
+    "plat_and_title": "नेटिव Android, 100% ऑफ़लाइन",
+    "plat_and_p1": "Jetpack Compose और बंडल किए गए 5-स्क्रिप्ट ML Kit OCR के साथ — बिना इंटरनेट अनुमति के काम करता है।",
+    "plat_and_p2": "Android Share Sheet से किसी भी स्क्रीनशॉट को सीधे Snipava या त्वरित OCR पर भेजें।",
+    "plat_and_p3": "समान सुविधाएँ: ठोस रंग स्मार्ट छिपाव, लंबी इमेज जोड़ना, सुरक्षित फ़्लैट PDF और वीडियो/GIF टूल।",
+    "plat_and_p4": "ऐप के अंदर 11 भाषाओं का स्विचर और पूर्ण अरबी RTL लेआउट समर्थन।",
+    "plat_and_alt_1": "Android पर Snipava की स्टार्ट स्क्रीन जिसमें टेक्स्ट निकालें, इमेज संपादित करें, लंबी इमेज बनाएँ और गोपनीयता टूल दिखते हैं",
+    "help_jump_android": "Android APK",
+    "android_q": "मैं Android पर Snipava कैसे इंस्टॉल और उपयोग करूँ?",
+    "android_a": "होमपेज से हस्ताक्षरित Snipava APK (Android 8.0+, ARM64) डाउनलोड करें और इंस्टॉल करने के लिए खोलें। Snipava किसी भी इंटरनेट या संवेदनशील अनुमति की माँग नहीं करता: OCR, स्मार्ट छिपाव, लंबी इमेज जोड़ना और सुरक्षित PDF एक्सपोर्ट सब कुछ आपके डिवाइस पर ऑफ़लाइन चलता है।"
   },
   "ru": {
     "nav_home": "Обзор",
@@ -2109,6 +2219,17 @@
     "demo_redact_cover_all": "Скрыть всё",
     "menu_label": "Меню",
     "hero_highlights_label": "Главное",
-    "hero_compat": "macOS 14+ · iOS и iPadOS 17+ · Универсальная загрузка из App Store"
+    "hero_compat": "macOS 14+ · iOS и iPadOS 17+ · Android 8.0+ · На устройстве · Без аккаунта",
+    "cta_android": "Скачать APK для Android",
+    "plat_tab_android": "Android",
+    "plat_and_title": "Нативный Android, полностью офлайн",
+    "plat_and_p1": "Написан на Jetpack Compose со встроенным OCR ML Kit для 5 систем письма — без разрешения на доступ в сеть.",
+    "plat_and_p2": "Отправляйте скриншоты из системного меню «Поделиться» напрямую в Snipava или быстрый OCR.",
+    "plat_and_p3": "Полный набор инструментов: сплошное умное скрытие, склейка длинных скриншотов, безопасный PDF и видео/GIF.",
+    "plat_and_p4": "11 языков с переключением внутри приложения и полноценной поддержкой RTL для арабского.",
+    "plat_and_alt_1": "Стартовый экран Snipava на Android с инструментами извлечения текста, редактирования, склейки длинных изображений и приватности",
+    "help_jump_android": "APK для Android",
+    "android_q": "Как установить и использовать Snipava на Android?",
+    "android_a": "Скачайте подписанный APK-файл Snipava с главной страницы (Android 8.0+, ARM64) и откройте его для установки. Snipava не запрашивает доступ к интернету и опасные разрешения: распознавание текста, умное сплошное скрытие, склейка длинных скриншотов и безопасный экспорт PDF полностью выполняются офлайн на устройстве."
   }
 }

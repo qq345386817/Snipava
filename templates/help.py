@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from html import escape
+from typing import Any
 
 from .icons import icon
 from .layout import route
@@ -14,6 +15,7 @@ def render_help(
     default_locale: str,
     copy: dict[str, str],
     support_email: str,
+    android_release: dict[str, Any] | None = None,
 ) -> str:
     t = lambda key: escape(copy[key])
     privacy_url = route(locale, "privacy", default_locale)
@@ -23,6 +25,7 @@ def render_help(
         for key, ic in (
             ("mac", "mac"),
             ("mobile", "mobile"),
+            ("android", "android"),
             ("redact", "shield"),
             ("stitch", "stitch"),
         )
@@ -36,7 +39,7 @@ def render_help(
           </summary>
           <div class="faq-body"><p>{t(f"{key}_a")}</p></div>
         </details>"""
-        for key in ("mac", "mobile", "redact", "stitch")
+        for key in ("mac", "mobile", "android", "redact", "stitch")
     )
 
     contact_html = (

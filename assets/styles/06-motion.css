@@ -1,19 +1,321 @@
-/* Motion Choreography: Staggered Reveal, Scan Beam, Viewfinder Pulse & Reduced-Motion Fallbacks */
+/* Motion Choreography: Staggered Reveal, BlurText Hero, Ambient Aurora, Sliding Pills, NumberFlow, Copy Morph & dnd-kit Drag */
 
 .js .reveal {
   opacity: 0;
   transform: translateY(18px);
   filter: blur(4px);
   transition:
-    opacity 620ms var(--ease-out) var(--delay, 0ms),
-    transform 680ms var(--ease-out) var(--delay, 0ms),
-    filter 540ms var(--ease-out) var(--delay, 0ms);
+    opacity 620ms var(--ease-decelerate) var(--delay, 0ms),
+    transform 680ms var(--ease-decelerate) var(--delay, 0ms),
+    filter 540ms var(--ease-decelerate) var(--delay, 0ms);
 }
 
 .js .reveal.is-in {
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+/* React Bits-inspired staggered BlurText hero entrance */
+.rb-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(6px);
+  transition:
+    opacity 500ms var(--ease-decelerate) calc(var(--w-i, 0) * 36ms),
+    transform 540ms var(--ease-decelerate) calc(var(--w-i, 0) * 36ms),
+    filter 460ms var(--ease-decelerate) calc(var(--w-i, 0) * 36ms);
+}
+
+.hero-title.is-ready .rb-word {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Low-speed GPU-composited ambient aurora backdrop */
+@keyframes ambientDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-2.5%, 2%, 0) scale(1.06); }
+}
+
+@keyframes ambientDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(2.5%, -2%, 0) scale(1.05); }
+}
+
+.duo-glow-a {
+  will-change: transform;
+  animation: ambientDriftA 22s ease-in-out infinite alternate;
+}
+
+.duo-glow-b {
+  will-change: transform;
+  animation: ambientDriftB 26s ease-in-out infinite alternate;
+}
+
+/* Motion FLIP sliding pill indicator (shared layoutId analogue) */
+.has-sliding-pill {
+  position: relative;
+}
+
+.sliding-pill {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(34, 25, 58, 0.14), inset 0 1px 0 var(--glass-rim-top);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 280ms var(--ease-snappy),
+    width 280ms var(--ease-snappy),
+    height 280ms var(--ease-snappy),
+    opacity 160ms var(--ease-snappy);
+  will-change: transform, width;
+}
+
+.sliding-pill.is-snap {
+  transition: none !important;
+}
+
+.platform-tablist .sliding-pill {
+  background: var(--iris);
+  box-shadow: 0 2px 10px -2px rgba(81, 64, 199, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.has-sliding-pill > button {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth panel entrance for Platform Comparison */
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.platform-panel:not([hidden]) {
+  animation: panelIn 260ms var(--ease-decelerate);
+}
+
+/* NumberFlow-style per-digit rolling counter */
+.nf-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.nf-static,
+.nf-digit-static {
+  display: inline-block;
+}
+
+.nf-digit {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  block-size: 1.18em;
+  line-height: 1.18em;
+  vertical-align: bottom;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+.nf-char {
+  grid-area: 1 / 1;
+  display: inline-block;
+  transition: transform 320ms var(--ease-decelerate), opacity 220ms var(--ease-decelerate);
+}
+
+.nf-digit[data-dir="up"] .nf-in { transform: translateY(100%); opacity: 0.25; }
+.nf-digit[data-dir="down"] .nf-in { transform: translateY(-100%); opacity: 0.25; }
+.nf-digit[data-dir="up"] .nf-out { transform: translateY(0); opacity: 1; }
+.nf-digit[data-dir="down"] .nf-out { transform: translateY(0); opacity: 1; }
+
+.nf-digit.is-rolling .nf-in { transform: translateY(0); opacity: 1; }
+.nf-digit.is-rolling[data-dir="up"] .nf-out { transform: translateY(-100%); opacity: 0; }
+.nf-digit.is-rolling[data-dir="down"] .nf-out { transform: translateY(100%); opacity: 0; }
+
+/* Animate UI / Magic UI centered copy morph & button spring press */
+.copy-morph-btn .morph-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 14px;
+  block-size: 14px;
+  flex-shrink: 0;
+}
+
+.copy-morph-btn .morph-icon .icon {
+  grid-area: 1 / 1;
+  transition: transform 240ms var(--ease-spring-pop), opacity 180ms var(--ease-snappy);
+}
+
+.copy-morph-btn .ic-done {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.copy-morph-btn[data-state="copied"] {
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+}
+
+.copy-morph-btn[data-state="copied"] .ic-idle {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.copy-morph-btn[data-state="copied"] .ic-done {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes copyRingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(11, 107, 70, 0.34); }
+  100% { box-shadow: 0 0 0 9px rgba(11, 107, 70, 0); }
+}
+
+.copy-morph-btn[data-state="copied"] {
+  animation: copyRingPulse 520ms var(--ease-decelerate);
+}
+
+/* Privacy verification progress ring & sheen bar */
+.redact-progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem 0.72rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.redact-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.redact-ring {
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.redact-ring circle {
+  fill: none;
+  stroke-width: 2.6;
+}
+
+.redact-ring-track {
+  stroke: var(--hairline-strong);
+}
+
+.redact-ring-fill {
+  stroke: var(--iris);
+  stroke-linecap: round;
+  stroke-dasharray: 56.55;
+  stroke-dashoffset: 56.55;
+  transition: stroke-dashoffset 320ms var(--ease-decelerate), stroke 240ms var(--ease-snappy);
+}
+
+.redact-progress-row.is-verified .redact-ring-fill {
+  stroke: var(--ok-ink);
+}
+
+.redact-meter-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.redact-bar-track {
+  position: relative;
+  inline-size: 100%;
+  block-size: 4px;
+  border-radius: var(--r-pill);
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.redact-bar-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 0%;
+  border-radius: inherit;
+  background: var(--iris);
+  transition: inline-size 340ms var(--ease-decelerate), background-color 240ms var(--ease-snappy);
+}
+
+.redact-progress-row.is-verified .redact-bar-fill {
+  background: var(--ok-ink);
+}
+
+@keyframes barSheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.redact-progress-row.is-verified .redact-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: barSheen 680ms var(--ease-decelerate);
+}
+
+@keyframes badgePop {
+  0% { opacity: 0; transform: scale(0.95) translateY(4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.redact-status:not([hidden]) {
+  animation: badgePop 260ms var(--ease-spring-pop);
+}
+
+/* dnd-kit drag-reorder states for Stitch mode */
+.stitch-slice {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 230ms var(--ease-displace),
+    box-shadow 200ms var(--ease-snappy),
+    border-color 180ms var(--ease-snappy);
+}
+
+.stitch-slice:hover {
+  border-color: var(--iris);
+}
+
+.stitch-slice.is-dragging {
+  cursor: grabbing;
+  z-index: 6;
+  border-color: var(--iris);
+  box-shadow: 0 18px 36px -14px rgba(42, 30, 105, 0.36);
+  transition: box-shadow 180ms var(--ease-snappy), border-color 180ms var(--ease-snappy);
+}
+
+.stitch-seam-line {
+  transition:
+    margin-block 140ms var(--ease-decelerate),
+    transform 230ms var(--ease-displace);
 }
 
 @keyframes ocrSweep {
@@ -55,11 +357,28 @@
     scroll-behavior: auto;
   }
 
-  .js .reveal {
+  .js .reveal,
+  .rb-word {
     opacity: 1;
     transform: none;
     filter: none;
     transition: none;
+  }
+
+  .duo-glow-a,
+  .duo-glow-b {
+    animation: none;
+    will-change: auto;
+  }
+
+  .site-header[data-scrolled="true"] .header-bar,
+  .to-top {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .button.primary::after {
+    display: none;
   }
 
   *,

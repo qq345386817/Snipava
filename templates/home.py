@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from html import escape
 import json
+from typing import Any
 
 from .icons import icon
 from .layout import picture, route
@@ -95,8 +96,8 @@ def _render_sandbox(copy: dict[str, str]) -> str:
         <textarea class="ocr-output" data-ocr-output rows="4" aria-label="{t("demo_tab_ocr")}" placeholder="{t("demo_ocr_ready")}"></textarea>
         <div class="ocr-result-bar">
           <span class="sandbox-status" data-ocr-status role="status" aria-live="polite">{t("demo_ocr_ready")}</span>
-          <button type="button" class="chip-btn" data-ocr-copy>
-            {icon("copy", size=14)}<span data-ocr-copy-label>{t("demo_ocr_copy")}</span>
+          <button type="button" class="chip-btn copy-morph-btn" data-ocr-copy data-state="idle">
+            <span class="morph-icon" aria-hidden="true">{icon("copy", size=14, cls="ic-idle")}{icon("check", size=14, cls="ic-done")}</span><span data-ocr-copy-label>{t("demo_ocr_copy")}</span>
           </button>
         </div>
       </div>
@@ -150,6 +151,18 @@ def _render_sandbox(copy: dict[str, str]) -> str:
       </div>
 
       <div class="redact-list" data-redact-list hidden>
+        <div class="redact-progress-row" aria-hidden="true">
+          <div class="redact-progress-meta">
+            <svg class="redact-ring" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle class="redact-ring-track" cx="12" cy="12" r="9"/>
+              <circle class="redact-ring-fill" data-redact-ring cx="12" cy="12" r="9"/>
+            </svg>
+            <span class="redact-meter-num" data-redact-meter>0/3 · 0%</span>
+          </div>
+          <div class="redact-bar-track">
+            <span class="redact-bar-fill" data-redact-bar></span>
+          </div>
+        </div>
         <div class="redact-item" data-cand-row="face">
           <div class="redact-item-info">
             <span class="redact-token">{icon("user", size=14)}<span>#1</span></span>
@@ -203,14 +216,20 @@ def _render_sandbox(copy: dict[str, str]) -> str:
 
       <div class="stitch-canvas" data-stitch-canvas style="--seam: 14">
         <div class="stitch-stack" data-stitch-stack>
-          <div class="stitch-slice stitch-slice-1" data-slice="1">
-            <p class="stitch-slice-h">{t("demo_stitch_s1_h")}</p>
+          <div class="stitch-slice stitch-slice-1" data-slice="1" tabindex="0">
+            <div class="stitch-slice-head">
+              <p class="stitch-slice-h">{t("demo_stitch_s1_h")}</p>
+              <span class="stitch-grip" aria-hidden="true">{icon("grip", size=14)}</span>
+            </div>
             <p class="stitch-slice-b">{t("demo_stitch_s1_b")}</p>
             <div class="stitch-bar-group" aria-hidden="true"><span></span><span></span></div>
           </div>
           <div class="stitch-seam-line" aria-hidden="true"><span></span></div>
-          <div class="stitch-slice stitch-slice-2" data-slice="2">
-            <p class="stitch-slice-h">{t("demo_stitch_s2_h")}</p>
+          <div class="stitch-slice stitch-slice-2" data-slice="2" tabindex="0">
+            <div class="stitch-slice-head">
+              <p class="stitch-slice-h">{t("demo_stitch_s2_h")}</p>
+              <span class="stitch-grip" aria-hidden="true">{icon("grip", size=14)}</span>
+            </div>
             <p class="stitch-slice-b">{t("demo_stitch_s2_b")}</p>
             <div class="stitch-bar-group" aria-hidden="true"><span></span><span></span></div>
           </div>
@@ -233,29 +252,60 @@ def render_home(
     default_locale: str,
     copy: dict[str, str],
     app_store_url: str,
+    android_release: dict[str, Any] | None = None,
 ) -> str:
     t = lambda key: escape(copy[key])
     help_url = route(locale, "help", default_locale)
     privacy_url = route(locale, "privacy", default_locale)
 
+    android_btn = ""
+    android_meta_html = ""
+    android_panel_cta = ""
+    if isinstance(android_release, dict) and android_release.get("apk"):
+        apk_href = escape(str(android_release["apk"]))
+        apk_ver = escape(str(android_release.get("version", "1.1.2")))
+        apk_size = escape(str(android_release.get("sizeMB", "")))
+        apk_sha = str(android_release.get("sha256", ""))
+        apk_sha_short = escape(apk_sha[:12])
+        android_btn = (
+            f'<a class="button secondary button-android" href="{apk_href}" download>'
+            f'{icon("android", size=17)}<span>{t("cta_android")}</span></a>'
+        )
+        android_panel_cta = (
+            f'<div class="platform-cta">'
+            f'<a class="button primary" href="{apk_href}" download>'
+            f'{icon("download", size=16)}<span>{t("cta_android")}</span></a>'
+            f'<span class="apk-meta" dir="ltr" title="SHA-256: {escape(apk_sha)}">'
+            f'v{apk_ver} · {apk_size} · SHA-256 {apk_sha_short}…</span>'
+            f'</div>'
+        )
+        android_meta_html = (
+            f'<p class="apk-meta-row" dir="ltr" title="SHA-256: {escape(apk_sha)}">'
+            f'Android {escape(str(android_release.get("minimumOS", "8.0")))}+ · v{apk_ver} · {apk_size} · SHA-256 {apk_sha_short}…</p>'
+        )
+
     if app_store_url:
         hero_actions = (
             f'<a class="button primary" href="{escape(app_store_url)}" '
             f'target="_blank" rel="noopener noreferrer">{t("cta_store")}</a>'
+            f'{android_btn}'
             f'<a class="button secondary" href="#try">{t("cta_try")}</a>'
         )
         closing_actions = (
             f'<a class="button primary" href="{escape(app_store_url)}" '
             f'target="_blank" rel="noopener noreferrer">{t("cta_store")}</a>'
+            f'{android_btn}'
             f'<a class="button secondary" href="{help_url}">{t("secondary")}</a>'
         )
     else:
         hero_actions = (
             f'<a class="button primary" href="#try">{t("cta_try")}</a>'
+            f'{android_btn}'
             f'<a class="button secondary" href="#features">{t("primary")}</a>'
         )
         closing_actions = (
             f'<a class="button primary" href="#try">{t("cta_back_try")}</a>'
+            f'{android_btn}'
             f'<a class="button secondary" href="{help_url}">{t("secondary")}</a>'
         )
 
@@ -365,6 +415,10 @@ def render_home(
         f'<li>{icon("check", size=16)}<span>{t(f"plat_mob_p{i}")}</span></li>'
         for i in (1, 2, 3, 4)
     )
+    and_bullets = "".join(
+        f'<li>{icon("check", size=16)}<span>{t(f"plat_and_p{i}")}</span></li>'
+        for i in (1, 2, 3, 4)
+    )
 
     bento_items = [
         (1, "pdf"),
@@ -401,6 +455,7 @@ def render_home(
       <p class="lead">{t("intro")}</p>
       <div class="actions">{hero_actions}</div>
       <p class="hero-compat">{t("hero_compat")}</p>
+      {android_meta_html}
       <ul class="hero-facts" aria-label="{t("hero_highlights_label")}">
         <li>{icon("check", size=15)}<span>{t("hero_fact_1")}</span></li>
         <li>{icon("check", size=15)}<span>{t("hero_fact_2")}</span></li>
@@ -485,6 +540,9 @@ def render_home(
         <button type="button" role="tab" id="tab-mobile" aria-selected="false" aria-controls="panel-mobile" data-tab="mobile" tabindex="-1">
           {icon("mobile", size=17)}<span>{t("plat_tab_mobile")}</span>
         </button>
+        <button type="button" role="tab" id="tab-android" aria-selected="false" aria-controls="panel-android" data-tab="android" tabindex="-1">
+          {icon("android", size=17)}<span>{t("plat_tab_android")}</span>
+        </button>
       </div>
 
       <div class="platform-panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" data-panel="mac">
@@ -502,7 +560,7 @@ def render_home(
         </div>
       </div>
 
-      <div class="platform-panel" id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile" data-panel="mobile">
+      <div class="platform-panel" id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile" data-panel="mobile" hidden>
         <div class="platform-copy">
           <h3>{t("plat_mob_title")}</h3>
           <ul class="check-list">{mob_bullets}</ul>
@@ -513,6 +571,19 @@ def render_home(
           </figure>
           <figure class="media-frame plat-iphone">
             {picture("iphone-start-light", copy["plat_mob_alt_1"], 660, 1434, dark_base="iphone-start-dark")}
+          </figure>
+        </div>
+      </div>
+
+      <div class="platform-panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android" data-panel="android" hidden>
+        <div class="platform-copy">
+          <h3>{t("plat_and_title")}</h3>
+          <ul class="check-list">{and_bullets}</ul>
+          {android_panel_cta}
+        </div>
+        <div class="platform-visuals platform-visuals-android">
+          <figure class="media-frame plat-android">
+            {picture("android-start-light", copy["plat_and_alt_1"], 660, 1467, dark_base="android-start-dark")}
           </figure>
         </div>
       </div>
@@ -541,6 +612,7 @@ def render_home(
     <h2 id="cta-title">{t("cta_title")}</h2>
     <p class="lead">{t("cta_lead")}</p>
     <div class="actions centered">{closing_actions}</div>
+    {android_meta_html}
   </div>
 </section>
 """

@@ -94,12 +94,43 @@ def main() -> None:
     if verification_file.is_file():
         verification_token = verification_file.read_text(encoding="utf-8").strip()
 
+    release_file = ROOT / "content/release.json"
+    release_meta = json.loads(release_file.read_text(encoding="utf-8")) if release_file.is_file() else {}
+    android_release = release_meta.get("android") if isinstance(release_meta, dict) else None
+
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
     public = ROOT / "public"
     if public.is_dir():
         shutil.copytree(public, output, dirs_exist_ok=True)
     _copy_assets(output)
+
+    # Stage Android APK directly if <= 25 MiB (Cloudflare Pages file cap),
+    # otherwise emit dist/_redirects to the verified release artifact URL.
+    if isinstance(android_release, dict) and android_release.get("apk") and android_release.get("artifactURL"):
+        max_pages_file_bytes = 25 * 1024 * 1024
+        apk_bytes = int(android_release.get("bytes", 0))
+        apk_path = str(android_release["apk"])
+        latest_alias = str(android_release.get("latestAlias") or "")
+        artifact_url = str(android_release["artifactURL"])
+        local_apk = ROOT.parent / ".local/release" / Path(apk_path).name
+
+        if 0 < apk_bytes <= max_pages_file_bytes and local_apk.is_file():
+            dl_dir = output / "downloads"
+            dl_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(local_apk, dl_dir / Path(apk_path).name)
+            headers_text = (
+                "/downloads/*.apk\n"
+                "  Content-Type: application/vnd.android.package-archive\n"
+                f'  Content-Disposition: attachment; filename="{Path(apk_path).name}"\n'
+                "  Cache-Control: public, max-age=3600\n"
+            )
+            (output / "_headers").write_text(headers_text, encoding="utf-8")
+        else:
+            redirects = [f"{apk_path} {artifact_url} 302"]
+            if latest_alias:
+                redirects.append(f"{latest_alias} {artifact_url} 302")
+            (output / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
 
     urls: list[str] = []
     for language in languages:
@@ -116,6 +147,7 @@ def main() -> None:
                     default_locale=DEFAULT,
                     copy=copy,
                     app_store_url=app_store_url,
+                    android_release=android_release,
                 )
             elif page == "help":
                 body_html = render_help(
@@ -123,6 +155,7 @@ def main() -> None:
                     default_locale=DEFAULT,
                     copy=copy,
                     support_email=args.support_email,
+                    android_release=android_release,
                 )
             else:
                 body_html = render_privacy(copy=copy)
@@ -140,6 +173,7 @@ def main() -> None:
                 page=page,
                 origin=origin,
                 app_store_url=app_store_url,
+                android_release=android_release,
                 verification_token=page_token,
                 body_html=body_html,
             )

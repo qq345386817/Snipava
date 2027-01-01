@@ -1,0 +1,13 @@
+{
+  "android": {
+    "version": "1.1.2",
+    "build": 15,
+    "minimumOS": "8.0",
+    "apk": "/downloads/Snipava-1.1.2.apk",
+    "latestAlias": "/downloads/snipava-android-latest.apk",
+    "artifactURL": "https://github.com/qq345386817/Snipava/releases/download/android-v1.1.2-build15/Snipava-1.1.2.apk",
+    "bytes": 64068763,
+    "sizeMB": "61.1 MB",
+    "sha256": "6e982dfff8b40d6ddf27c5d611e4be7f7a3306e5413811c7eb7eab9d8985b0c1"
+  }
+}

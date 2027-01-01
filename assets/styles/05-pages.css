@@ -69,7 +69,8 @@
   background: var(--surface);
   border: 1px solid var(--hairline);
   box-shadow: var(--shadow-sm);
-  transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  overflow: hidden;
+  transition: border-color 220ms var(--ease-snappy), box-shadow 260ms var(--ease-decelerate);
 }
 
 .faq-item[open] {

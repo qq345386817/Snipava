@@ -62,6 +62,7 @@ def render_page(
     page: str,
     origin: str,
     app_store_url: str,
+    android_release: dict[str, Any] | None = None,
     verification_token: str,
     body_html: str,
 ) -> str:
@@ -165,6 +166,7 @@ def render_page(
             origin=origin,
             here=here,
             app_store_url=app_store_url,
+            android_release=android_release,
             copy=copy,
             page_title_raw=copy[title_keys[page]],
             page_desc_raw=copy[intro_keys[page]],
@@ -195,6 +197,14 @@ def render_page(
 <script src="/assets/site.js" defer></script>
 </head>
 <body class="body-{page}">
+<svg class="liquid-glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="snipava-liquid-glass" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feImage result="lensMap" preserveAspectRatio="none" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='gx' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23f08080'/%3E%3Cstop offset='14%25' stop-color='%23808080'/%3E%3Cstop offset='86%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23108080'/%3E%3C/linearGradient%3E%3ClinearGradient id='gy' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2380f080'/%3E%3Cstop offset='20%25' stop-color='%23808080'/%3E%3Cstop offset='80%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23801080'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='%23808080'/%3E%3Crect width='100' height='100' fill='url(%23gx)' style='mix-blend-mode:screen;opacity:.5'/%3E%3Crect width='100' height='100' fill='url(%23gy)' style='mix-blend-mode:overlay;opacity:.65'/%3E%3C/svg%3E"/>
+      <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 <a class="skip" href="#main">{t("skip")}</a>
 <header class="site-header" data-header>
   <div class="header-bar">
@@ -257,6 +267,7 @@ def _structured_data(
     origin: str,
     here: str,
     app_store_url: str,
+    android_release: dict[str, Any] | None,
     copy: dict[str, str],
     page_title_raw: str,
     page_desc_raw: str,
@@ -271,29 +282,42 @@ def _structured_data(
         "inLanguage": locale,
     }
     if page == "home":
+        os_list = "macOS 14.0+, iOS 17.0+, iPadOS 17.0+"
+        if isinstance(android_release, dict) and android_release.get("apk"):
+            os_list += f", Android {android_release.get('minimumOS', '8.0')}+"
         app: dict[str, Any] = {
             "@type": "SoftwareApplication",
             "@id": f"{origin}/#software",
             "name": "Snipava",
             "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "macOS 14.0+, iOS 17.0+, iPadOS 17.0+",
+            "operatingSystem": os_list,
             "description": page_desc_raw,
             "url": canonical,
             "inLanguage": locale,
             "image": f"{origin}/assets/media/og-cover.jpg",
         }
+        downloads: list[str] = []
         if app_store_url:
-            app["downloadUrl"] = app_store_url
+            downloads.append(app_store_url)
             app["sameAs"] = [app_store_url]
+        if isinstance(android_release, dict) and android_release.get("apk"):
+            downloads.append(f"{origin}{android_release['apk']}")
+            if android_release.get("version"):
+                app["softwareVersion"] = str(android_release["version"])
+        if len(downloads) == 1:
+            app["downloadUrl"] = downloads[0]
+        elif len(downloads) > 1:
+            app["downloadUrl"] = downloads
         graph: list[dict[str, Any]] = [website, app]
     elif page == "help":
+        faq_keys = ("mac", "mobile", "android", "redact", "stitch")
         faq_items = [
             {
                 "@type": "Question",
                 "name": copy[f"{key}_q"],
                 "acceptedAnswer": {"@type": "Answer", "text": copy[f"{key}_a"]},
             }
-            for key in ("mac", "mobile", "redact", "stitch")
+            for key in faq_keys
         ]
         graph = [
             website,

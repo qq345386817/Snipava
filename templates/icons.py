@@ -81,6 +81,18 @@ _PATHS: dict[str, str] = {
         '<rect x="6.5" y="3.5" width="11" height="17" rx="2.4"/>'
         '<path d="M10.5 17.5h3"/>'
     ),
+    "android": (
+        '<path d="M5.5 15.5v-1a6.5 6.5 0 0 1 13 0v1a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5Z"/>'
+        '<path d="M8.5 8.8 6.8 6.2"/>'
+        '<path d="M15.5 8.8 17.2 6.2"/>'
+        '<circle cx="9.6" cy="13.2" r="0.9" fill="currentColor" stroke="none"/>'
+        '<circle cx="14.4" cy="13.2" r="0.9" fill="currentColor" stroke="none"/>'
+    ),
+    "download": (
+        '<path d="M12 4.5v10.5"/>'
+        '<path d="m7.8 11.2 4.2 4.2 4.2-4.2"/>'
+        '<path d="M5 18.5h14"/>'
+    ),
     "check": '<path d="m5.5 12.5 4.2 4.2L18.5 7.8"/>',
     "copy": (
         '<rect x="9" y="9" width="10.5" height="10.5" rx="2"/>'
@@ -105,6 +117,14 @@ _PATHS: dict[str, str] = {
     "eye_off": (
         '<path d="M3.5 12s3.2-5.5 8.5-5.5 8.5 5.5 8.5 5.5-3.2 5.5-8.5 5.5S3.5 12 3.5 12Z"/>'
         '<circle cx="12" cy="12" r="2.2"/>'
+    ),
+    "grip": (
+        '<circle cx="9" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>'
+        '<circle cx="15" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>'
+        '<circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/>'
+        '<circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/>'
+        '<circle cx="9" cy="17.5" r="1.2" fill="currentColor" stroke="none"/>'
+        '<circle cx="15" cy="17.5" r="1.2" fill="currentColor" stroke="none"/>'
     ),
 }
 
